@@ -171,6 +171,12 @@ table.diary tr:last-child td{border-bottom:none}
 .offer .o-btn:hover{background:#5DEDB0;transform:translateY(-2px)}
 .offer .o-note{font-size:.74rem;color:rgba(255,255,255,.55);margin-top:14px}
 
+/* AFTER-TOOL CTA */
+.after-tool-cta{display:flex;align-items:center;gap:10px;justify-content:center;text-align:center;
+  background:var(--green-l);border:1.5px solid rgba(46,204,135,.35);border-radius:14px;
+  padding:14px 18px;margin:22px 0;font-size:.9rem;font-weight:700;color:var(--green-d);line-height:1.4;transition:all .15s}
+.after-tool-cta:hover{background:#d8f5e9;border-color:var(--green);transform:translateY(-1px)}
+
 /* FAQ */
 .faq{margin:40px 0}
 .faq h2{font-family:var(--font-head);font-size:clamp(1.4rem,2.6vw,1.8rem);font-weight:800;color:var(--ink);margin-bottom:16px}
@@ -205,7 +211,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 
 /* PRINT — clean evidence printout */
 @media print{
-  nav,footer,.offer,.faq,.tool-actions,.addbox,.divider,.hpill,.trust,.crumbs,.disclaimer,.related,.prose h2,.prose h3,.prose p,.prose ul,.example,.skip-link{display:none !important}
+  nav,footer,.offer,.after-tool-cta,.faq,.tool-actions,.addbox,.divider,.hpill,.trust,.crumbs,.disclaimer,.related,.prose h2,.prose h3,.prose p,.prose ul,.example,.skip-link{display:none !important}
   body{background:white;color:black;background-image:none}
   main{max-width:100%;padding:0}
   .tool{border:none;box-shadow:none;padding:0;margin:0}
@@ -371,6 +377,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
     </div>
   </section>
 
+  <!-- Secondary CTA, right after the tool (tagged separately so we can compare placements) -->
+  <a class="after-tool-cta" href="https://consistent.gumroad.com/l/eyatkr?utm_source=helpset&amp;utm_medium=cta&amp;utm_campaign=care-diary&amp;utm_content=after-tool" target="_blank" rel="noopener">📦 Preparing the full claim? Get the complete DLA Evidence Pack — day &amp; night diaries, behaviour log and more →</a>
+
   <!-- ============ SEO / SUPPORTING CONTENT ============ -->
   <div class="prose">
     <h2>How to use this as evidence for a DLA claim</h2>
@@ -411,7 +420,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
   </div>
 
   <!-- ============ OFFER ============ -->
-  <!-- TODO: replace o-btn href with your real Gumroad product URL once the pack is live -->
   <section class="offer" aria-label="DLA Claim Evidence Pack">
     <div class="o-eye">Preparing a full claim?</div>
     <h2>The complete DLA Claim Evidence Pack</h2>
@@ -424,7 +432,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
       <span class="o-item">A worked example</span>
       <span class="o-item">Fillable + printable</span>
     </div>
-    <a class="o-btn" href="https://consistent.gumroad.com/l/eyatkr" target="_blank" rel="noopener">Get the Evidence Pack →</a>
+    <a class="o-btn" href="https://consistent.gumroad.com/l/eyatkr?utm_source=helpset&amp;utm_medium=cta&amp;utm_campaign=care-diary&amp;utm_content=mid-page" target="_blank" rel="noopener">Get the Evidence Pack →</a>
     <div class="o-note">Instant download · works on any device · one-off price, no subscription</div>
   </section>
 
