@@ -120,59 +120,6 @@ nav{position:sticky;top:0;z-index:200;background:rgba(250,248,244,.93);backdrop-
 .nfree{font-size:.75rem;font-weight:700;color:var(--green-d);white-space:nowrap}
 @media(max-width:780px){.nfree{display:none}}
 @media(max-width:620px){.nlinks .nlink{display:none}}
-/* BOOKMARK */
-.bookmark-btn{font-family:var(--font-body);font-size:.75rem;font-weight:700;color:var(--ink2);
-  background:none;border:1.5px solid var(--border2);border-radius:20px;padding:5px 12px;
-  cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap;flex-shrink:0}
-.bookmark-btn:hover{border-color:var(--green);color:var(--green-d);background:var(--green-l)}
-.bookmark-btn.saved{color:var(--amber,#f59e0b);border-color:rgba(245,158,11,.4)}
-.bookmark-banner{position:fixed;bottom:0;left:0;right:0;background:#0f1a2e;
-  border-top:2px solid rgba(16,185,129,.3);padding:12px 20px;
-  display:flex;align-items:center;gap:12px;z-index:300;
-  transform:translateY(100%);transition:transform .4s cubic-bezier(.22,1,.36,1)}
-.bookmark-banner.show{transform:translateY(0)}
-.bookmark-banner-icon{font-size:1.2rem;flex-shrink:0}
-.bookmark-banner-text{flex:1;font-family:var(--font-body);font-size:.82rem;font-weight:700;
-  color:rgba(255,255,255,.7);line-height:1.4}
-.bookmark-banner-text strong{color:white}
-.bookmark-banner-btn{font-family:var(--font-body);font-size:.78rem;font-weight:800;
-  background:#10b981;color:white;border:none;border-radius:20px;padding:7px 14px;
-  cursor:pointer;transition:all .14s;white-space:nowrap;flex-shrink:0}
-.bookmark-banner-btn:hover{background:#059669}
-.bookmark-banner-close{background:none;border:none;color:rgba(255,255,255,.3);
-  font-size:1.1rem;cursor:pointer;padding:4px;transition:color .13s;flex-shrink:0;line-height:1}
-.bookmark-banner-close:hover{color:rgba(255,255,255,.7)}
-.bm-backdrop{position:fixed;inset:0;background:rgba(15,26,46,.6);z-index:500;
-  display:none;align-items:flex-end;justify-content:center;padding:20px}
-.bm-backdrop.open{display:flex}
-.bm-modal{background:white;border-radius:18px 18px 14px 14px;padding:22px 22px 28px;
-  width:min(440px,100%);box-shadow:0 -8px 40px rgba(15,26,46,.2);
-  animation:bmUp .3s cubic-bezier(.22,1,.36,1)}
-@keyframes bmUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
-.bm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.bm-title{font-family:var(--font-head);font-size:1.05rem;font-weight:800;color:#0f1a2e;
-  display:flex;align-items:center;gap:8px}
-.bm-x{background:none;border:none;font-size:1.2rem;color:#7a8fa6;cursor:pointer;
-  padding:4px;line-height:1;transition:color .13s}
-.bm-x:hover{color:#0f1a2e}
-.bm-panel{background:#f0f4f8;border-radius:12px;padding:14px 16px;margin-bottom:8px;display:none}
-.bm-panel.show{display:block}
-.bm-lbl{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.7px;
-  color:#10b981;margin-bottom:8px}
-.bm-step{font-size:.85rem;font-weight:600;color:#4a5568;line-height:1.7;
-  display:flex;gap:10px;align-items:flex-start;margin-bottom:6px}
-.bm-step:last-child{margin-bottom:0}
-.bm-num{background:#10b981;color:white;border-radius:50%;width:20px;height:20px;
-  font-size:.68rem;font-weight:800;display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;margin-top:2px}
-.bm-install{width:100%;font-family:var(--font-body);font-size:.92rem;font-weight:800;
-  background:#10b981;color:white;border:none;border-radius:12px;padding:13px;
-  cursor:pointer;transition:all .15s;margin-top:4px;display:none}
-.bm-install:hover{background:#059669;transform:translateY(-1px)}
-.bm-install.show{display:block}
-.bm-done{text-align:center;font-size:.85rem;color:#059669;font-weight:700;
-  padding:8px 0 0;display:none}
-.bm-done.show{display:block}
 /* HERO */
 .hero{max-width:760px;margin:0 auto;padding:36px 28px 32px;text-align:center}
 @media(max-width:860px){.hero{padding:28px 22px 24px}}
@@ -369,7 +316,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     <a href="/blog/" class="nlink">Blog</a>
     <a href="/contact/" class="nlink">Contact</a>
     <span class="nfree">Free · No login · No subscription</span>
-    <button class="bookmark-btn" onclick="openBmModal()" id="bookmarkBtn">⭐ Bookmark</button>
     <a href="#tools" class="npill">👀 See all tools</a>
   </div>
 </nav>
@@ -447,7 +393,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       <div class="tcard tp r"><span class="tico">🌙</span><div class="ttit">Sleep Pattern Logger</div><p class="tdesc">Track your child's sleep each night — bedtimes, wakings, mood and patterns over time.</p><a href="/sleep-logger/" class="tlink">Open tool →</a></div>
 <div class="tcard tp r"><span class="tico">😴</span><div class="ttit">DLA Sleep Diary (Printable)</div><p class="tdesc">Record night wakings, settling and the care you give overnight for a DLA claim — with a filled-in example.</p><a href="/dla-sleep-diary/" class="tlink">Get printable →</a></div>
       <div class="tcard tg r"><span class="tico">📋</span><div class="ttit">DLA Care Diary</div><p class="tdesc">Record your child's daily care and supervision needs for a DLA claim — fill in on any device or print. Free and private.</p><a href="/dla-care-diary/" class="tlink">Open tool →</a></div>
-      <div class="tcard tp r"><span class="tico">✉️</span><div class="ttit">EHCP Request Letter</div><p class="tdesc">Generate a ready-to-send letter requesting an EHC needs assessment — fill in your child's details, then copy or print. Free and private.</p><a href="/ehcp-request-letter/" class="tlink">Open tool →</a></div>
       <a href="/blog/pip-dla-evidence-tools/" style="grid-column:1/-1;display:flex;align-items:center;gap:12px;background:var(--green-l);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 18px;text-decoration:none;color:var(--green-d);font-weight:700;font-size:.9rem;margin-top:2px"><span style="font-size:1.35rem;line-height:1">📄</span><span>Guide: Which DLA &amp; PIP evidence tools should you use? <span style="font-weight:600;opacity:.75">Sleep diary, care diary, medication &amp; meltdown logs — how they build a claim →</span></span></a>
 
       <div class="tcat r"><span class="tcatlbl">ADHD Support</span><span class="tcatline"></span></div>
@@ -622,137 +567,7 @@ document.addEventListener('visibilitychange', () => {
   });
 });
 </script>
-<!-- Bookmark banner -->
-<div class="bookmark-banner" id="bmBanner">
-  <span class="bookmark-banner-icon">⭐</span>
-  <div class="bookmark-banner-text"><strong>Bookmark Helpset</strong> — save it to your home screen for quick access</div>
-  <button class="bookmark-banner-btn" onclick="openBmModal()">Bookmark this page</button>
-  <button class="bookmark-banner-close" onclick="dismissBmBanner()" aria-label="Dismiss">✕</button>
-</div>
 
-<!-- Bookmark modal -->
-<div class="bm-backdrop" id="bmBackdrop" onclick="closeBmModal(event)" role="dialog" aria-modal="true" aria-label="Bookmark this page">
-  <div class="bm-modal">
-    <div class="bm-head">
-      <div class="bm-title">⭐ Bookmark this page</div>
-      <button class="bm-x" onclick="closeBmModalDirect()">✕</button>
-    </div>
-    <div class="bm-panel" id="bmp-android">
-      <div class="bm-lbl">Android · Chrome</div>
-      <button class="bm-install show" id="bmInstallBtn" onclick="bmTriggerInstall()">📱 Add to Home Screen</button>
-      <div class="bm-done" id="bmDoneMsg">✅ Added! Look for the Helpset icon on your home screen.</div>
-    </div>
-    <div class="bm-panel" id="bmp-ios">
-      <div class="bm-lbl">iPhone · Safari</div>
-      <div class="bm-step"><span class="bm-num">1</span><span>Tap the <strong>Share button</strong> at the bottom of your screen (box with arrow pointing up)</span></div>
-      <div class="bm-step"><span class="bm-num">2</span><span>Scroll down and tap <strong>"Add to Home Screen"</strong></span></div>
-      <div class="bm-step"><span class="bm-num">3</span><span>Tap <strong>"Add"</strong> — Helpset will appear on your home screen like an app</span></div>
-    </div>
-    <div class="bm-panel" id="bmp-chrome">
-      <div class="bm-lbl">Chrome · Desktop</div>
-      <div class="bm-step"><span class="bm-num">1</span><span>Press <strong>Ctrl+D</strong> (Windows) or <strong>Cmd+D</strong> (Mac)</span></div>
-      <div class="bm-step"><span class="bm-num">2</span><span>Choose a folder and click <strong>Done</strong></span></div>
-    </div>
-    <div class="bm-panel" id="bmp-firefox">
-      <div class="bm-lbl">Firefox</div>
-      <div class="bm-step"><span class="bm-num">1</span><span>Press <strong>Ctrl+D</strong> (Windows) or <strong>Cmd+D</strong> (Mac)</span></div>
-      <div class="bm-step"><span class="bm-num">2</span><span>Click <strong>Save Bookmark</strong></span></div>
-    </div>
-    <div class="bm-panel" id="bmp-safari">
-      <div class="bm-lbl">Safari · Mac</div>
-      <div class="bm-step"><span class="bm-num">1</span><span>Press <strong>Cmd+D</strong> or go to <strong>Bookmarks → Add Bookmark</strong></span></div>
-      <div class="bm-step"><span class="bm-num">2</span><span>Choose where to save it and click <strong>Add</strong></span></div>
-    </div>
-    <div class="bm-panel" id="bmp-generic">
-      <div class="bm-lbl">Add a bookmark</div>
-      <div class="bm-step"><span class="bm-num">1</span><span>Press <strong>Ctrl+D</strong> (Windows) or <strong>Cmd+D</strong> (Mac)</span></div>
-      <div class="bm-step"><span class="bm-num">2</span><span>On mobile, tap your browser menu and look for <strong>"Add to Home Screen"</strong> or <strong>"Bookmark"</strong></span></div>
-    </div>
-  </div>
-</div>
-
-<script>
-(function(){
-  const ua = navigator.userAgent;
-  const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
-  const isAndroid = /Android/.test(ua);
-  const isChrome = /Chrome/.test(ua) && !/Edg/.test(ua);
-  const isFirefox = /Firefox/.test(ua);
-  const isSafari = /Safari/.test(ua) && !/Chrome/.test(ua);
-  let deferredPrompt = null;
-
-  window.addEventListener('beforeinstallprompt', e => {
-    e.preventDefault();
-    deferredPrompt = e;
-  });
-
-  function detectPanel() {
-    ['android','ios','chrome','firefox','safari','generic'].forEach(id => {
-      const el = document.getElementById('bmp-'+id);
-      if (el) el.classList.remove('show');
-    });
-    let id = 'generic';
-    if (isIOS && isSafari)          id = 'ios';
-    else if (isAndroid && isChrome) id = 'android';
-    else if (isChrome)              id = 'chrome';
-    else if (isFirefox)             id = 'firefox';
-    else if (isSafari)              id = 'safari';
-    const panel = document.getElementById('bmp-'+id);
-    if (panel) panel.classList.add('show');
-    // If Android Chrome but no deferred prompt, show manual steps
-    if (id === 'android' && !deferredPrompt) {
-      const p = document.getElementById('bmp-android');
-      if (p) p.innerHTML = `<div class="bm-lbl">Android · Chrome</div>
-        <div class="bm-step"><span class="bm-num">1</span><span>Tap the <strong>three dots menu</strong> in the top right</span></div>
-        <div class="bm-step"><span class="bm-num">2</span><span>Tap <strong>"Add to Home screen"</strong></span></div>
-        <div class="bm-step"><span class="bm-num">3</span><span>Tap <strong>Add</strong> to confirm</span></div>`;
-    }
-  }
-
-  window.bmTriggerInstall = function() {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(r => {
-      if (r.outcome === 'accepted') {
-        const btn = document.getElementById('bmInstallBtn');
-        const msg = document.getElementById('bmDoneMsg');
-        if (btn) btn.classList.remove('show');
-        if (msg) msg.classList.add('show');
-        const hbtn = document.getElementById('bookmarkBtn');
-        if (hbtn) { hbtn.textContent = '⭐ Bookmarked!'; hbtn.classList.add('saved'); }
-      }
-      deferredPrompt = null;
-    });
-  };
-
-  window.openBmModal = function() {
-    detectPanel();
-    document.getElementById('bmBackdrop').classList.add('open');
-  };
-  window.closeBmModal = function(e) {
-    if (e && e.target !== document.getElementById('bmBackdrop')) return;
-    closeBmModalDirect();
-  };
-  window.closeBmModalDirect = function() {
-    document.getElementById('bmBackdrop').classList.remove('open');
-  };
-
-  // Banner — show after 20s, remember if dismissed
-  const BANNER_KEY = 'ss_bm_dismissed';
-  const banner = document.getElementById('bmBanner');
-  if (banner && !localStorage.getItem(BANNER_KEY)) {
-    setTimeout(() => banner.classList.add('show'), 20000);
-  }
-  window.dismissBmBanner = function() {
-    if (banner) banner.classList.remove('show');
-    try { localStorage.setItem(BANNER_KEY, '1'); } catch(e) {}
-  };
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeBmModalDirect();
-  });
-})();
-</script>
 <script>
 // Add scroll-behavior after page load so it doesn't affect FCP
 window.addEventListener('load', () => {
@@ -767,5 +582,155 @@ window.addEventListener('load', () => {
 </script>
 <a href="https://ko-fi.com/helpsetuk" target="_blank" rel="noopener" style="position:fixed;bottom:90px;right:24px;z-index:9999;display:flex;align-items:center;gap:8px;background:#d63a37;color:#fff;font-family:system-ui,-apple-system,sans-serif;font-size:0.82rem;font-weight:700;padding:11px 18px;border-radius:100px;text-decoration:none;box-shadow:0 4px 20px rgba(0,0,0,0.3);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">☕ Support Helpset</a>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8b2be54baea34cbca7b4328465f1c2a0"}'></script><!-- End Cloudflare Web Analytics -->
+
+<!-- ============================================================
+     HELPSET · "Add to phone" prompt  (drop-in, self-contained)
+     Paste this whole block once, just before </body>, on any page.
+     - Only shows on phones/tablets (<=820px wide)
+     - Hides automatically if already installed (home-screen app)
+     - Hides for 60 days after the visitor dismisses it
+     - No dependencies — safe to paste on every page as-is
+     ============================================================ -->
+<div id="a2hs" aria-hidden="true">
+  <div class="a2hs-bar" role="region" aria-label="Add Helpset to your phone">
+    <span class="a2hs-ico">📱</span>
+    <span class="a2hs-txt"><b>Add Helpset to your phone</b> — it works like an app. No App Store needed.</span>
+    <button class="a2hs-go" id="a2hsGo" type="button">Show me how</button>
+    <button class="a2hs-x" id="a2hsX" type="button" aria-label="Dismiss">✕</button>
+  </div>
+
+  <div class="a2hs-back" id="a2hsBack">
+    <div class="a2hs-sheet" role="dialog" aria-modal="true" aria-label="How to add Helpset to your home screen">
+      <div class="a2hs-head">
+        <div class="a2hs-h">📱 Add Helpset to your home screen</div>
+        <button class="a2hs-close" id="a2hsClose" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="a2hs-lead">Helpset isn't in the App Store or Google Play — it's a free web app. Open it once in your browser and add it to your home screen, and it opens just like an app (and still works offline).</p>
+
+      <div class="a2hs-card" id="a2hs-ios">
+        <div class="a2hs-lbl">iPhone / iPad · Safari</div>
+        <ol>
+          <li>Tap the <b>Share</b> button (the square with an arrow pointing up)</li>
+          <li>Scroll down and tap <b>Add to Home Screen</b></li>
+          <li>Tap <b>Add</b> — the Helpset icon appears on your home screen</li>
+        </ol>
+      </div>
+
+      <div class="a2hs-card" id="a2hs-and">
+        <div class="a2hs-lbl">Android · Chrome</div>
+        <button class="a2hs-install" id="a2hsInstall" type="button">📲 Add to Home Screen</button>
+        <ol id="a2hs-and-steps">
+          <li>Tap the <b>⋮ menu</b> (top right)</li>
+          <li>Tap <b>Add to Home screen</b> (or <b>Install app</b>)</li>
+          <li>Tap <b>Add</b> to confirm</li>
+        </ol>
+        <div class="a2hs-done" id="a2hsDone">✅ Added! Look for the Helpset icon on your home screen.</div>
+      </div>
+
+      <p class="a2hs-foot">You don't have to install it — Helpset works straight away in any browser at <b>helpset.uk</b>.</p>
+    </div>
+  </div>
+</div>
+
+<style>
+#a2hs{--g:#2ECC87;--gd:#157A4C;--gl:#E6F9F1;--ink:#181825;--ink2:#3A3A52;
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Arial,sans-serif;display:none}
+.a2hs-bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:9998;
+  display:flex;align-items:center;gap:10px;
+  background:#fff;border:1px solid #BFE9D3;border-left:4px solid var(--g);
+  border-radius:14px;padding:11px 12px;box-shadow:0 8px 28px rgba(21,122,76,.18);
+  animation:a2hsUp .34s cubic-bezier(.22,1,.36,1)}
+@keyframes a2hsUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.a2hs-ico{font-size:1.4rem;flex-shrink:0}
+.a2hs-txt{font-size:.82rem;line-height:1.32;color:var(--ink2);flex:1}
+.a2hs-txt b{color:var(--ink);font-weight:800}
+.a2hs-go{flex-shrink:0;background:var(--g);color:#fff;border:none;border-radius:10px;
+  font:inherit;font-size:.8rem;font-weight:800;padding:9px 12px;cursor:pointer}
+.a2hs-go:active{transform:translateY(1px)}
+.a2hs-x{flex-shrink:0;background:none;border:none;color:#8A8AA0;font-size:1rem;
+  cursor:pointer;padding:4px 6px;line-height:1}
+.a2hs-back{position:fixed;inset:0;z-index:9999;background:rgba(24,24,37,.5);
+  display:none;align-items:flex-end;justify-content:center}
+.a2hs-back.open{display:flex}
+.a2hs-sheet{width:100%;max-width:440px;background:#fff;border-radius:18px 18px 0 0;
+  padding:16px 16px 20px;max-height:86vh;overflow:auto;
+  animation:a2hsUp .3s cubic-bezier(.22,1,.36,1)}
+@media(min-width:480px){.a2hs-sheet{border-radius:18px;margin-bottom:12px}}
+.a2hs-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.a2hs-h{font-size:1.02rem;font-weight:800;color:var(--ink)}
+.a2hs-close{background:none;border:none;font-size:1.2rem;color:#8A8AA0;cursor:pointer;padding:4px;line-height:1}
+.a2hs-lead{font-size:.84rem;line-height:1.5;color:var(--ink2);margin-bottom:12px}
+.a2hs-card{background:#FAF9F6;border:1px solid #E4E0D8;border-left:3px solid var(--g);
+  border-radius:11px;padding:11px 13px;margin-bottom:10px}
+.a2hs-card.dim{opacity:.5}
+.a2hs-lbl{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--gd);margin-bottom:7px}
+.a2hs-card ol{margin:0;padding-left:18px;font-size:.84rem;line-height:1.7;color:var(--ink2)}
+.a2hs-card ol b{color:var(--ink)}
+.a2hs-install{display:none;width:100%;background:var(--g);color:#fff;border:none;border-radius:10px;
+  font:inherit;font-size:.86rem;font-weight:800;padding:11px;cursor:pointer;margin-bottom:9px}
+.a2hs-install.show{display:block}
+.a2hs-done{display:none;font-size:.82rem;font-weight:700;color:var(--gd);padding-top:6px}
+.a2hs-done.show{display:block}
+.a2hs-foot{font-size:.78rem;color:#5C5C78;line-height:1.45;margin-top:2px}
+.a2hs-foot b{color:var(--gd)}
+</style>
+
+<script>
+(function(){
+  var KEY='helpset_a2hs_v1';
+  var root=document.getElementById('a2hs');
+  if(!root) return;
+  // Don't show if already installed as a home-screen app
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  // Don't show on wide screens — this is a phone/tablet prompt
+  var small=window.matchMedia('(max-width: 820px)').matches;
+  // Respect a recent dismissal (60 days)
+  var snoozed=false;
+  try{var t=localStorage.getItem(KEY); if(t && (Date.now()-parseInt(t,10))<60*864e5) snoozed=true;}catch(e){}
+  if(standalone||!small||snoozed){return;}
+
+  var ua=navigator.userAgent;
+  var isIOS=/iPad|iPhone|iPod/.test(ua)&&!window.MSStream;
+  var isAndroid=/Android/.test(ua);
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;
+    var b=document.getElementById('a2hsInstall'); if(b&&isAndroid) b.classList.add('show');
+    var s=document.getElementById('a2hs-and-steps'); if(s&&deferred) s.style.display='none';
+  });
+
+  function dismiss(){try{localStorage.setItem(KEY,String(Date.now()));}catch(e){} root.style.display='none';}
+
+  function openSheet(){
+    var ios=document.getElementById('a2hs-ios'), and=document.getElementById('a2hs-and');
+    // Highlight the visitor's platform, dim the other
+    if(isIOS){and.classList.add('dim');}
+    else if(isAndroid){ios.classList.add('dim');}
+    document.getElementById('a2hsBack').classList.add('open');
+  }
+  function closeSheet(){document.getElementById('a2hsBack').classList.remove('open');}
+
+  document.getElementById('a2hsGo').addEventListener('click',openSheet);
+  document.getElementById('a2hsX').addEventListener('click',dismiss);
+  document.getElementById('a2hsClose').addEventListener('click',closeSheet);
+  document.getElementById('a2hsBack').addEventListener('click',function(e){if(e.target===this)closeSheet();});
+
+  var inst=document.getElementById('a2hsInstall');
+  if(inst){inst.addEventListener('click',function(){
+    if(!deferred){return;}
+    deferred.prompt();
+    deferred.userChoice.then(function(r){
+      if(r.outcome==='accepted'){
+        inst.classList.remove('show');
+        document.getElementById('a2hsDone').classList.add('show');
+        setTimeout(dismiss,1800);
+      }
+      deferred=null;
+    });
+  });}
+
+  root.style.display='block';
+})();
+</script>
+<!-- ============ end Helpset "Add to phone" prompt ============ -->
 </body>
 </html>
