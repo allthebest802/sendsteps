@@ -144,6 +144,15 @@ input,select{font-family:var(--font-body)}
 .sel-btn.now-btn:hover{background:var(--now-d)}
 .sel-btn.next-btn{background:var(--next)}
 .sel-btn.next-btn:hover{background:var(--next-d)}
+/* OWN PHOTO controls */
+.photo-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.photo-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:100px;
+  font-size:0.76rem;font-weight:700;cursor:pointer;border:1.5px dashed var(--border2);
+  color:var(--ink2);background:var(--surface2);transition:all 0.12s}
+.photo-btn:hover{border-color:var(--now);color:var(--now-d);background:var(--now-l)}
+.photo-clear{padding:6px 11px;border-radius:100px;font-size:0.72rem;font-weight:700;
+  border:1.5px solid var(--border2);color:#B91C1C;background:#fff;cursor:pointer;transition:all 0.12s}
+.photo-clear:hover{background:#FEF2F2;border-color:#FCA5A5}
 
 /* Quick words */
 .quick-words{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
@@ -420,6 +429,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
             onkeydown="if(event.key==='Enter')doSearch('now')">
           <button class="sel-btn now-btn" onclick="doSearch('now')">Go</button>
         </div>
+        <div class="photo-row">
+          <label class="photo-btn">📷 Add your own photo
+            <input type="file" id="nowPhotoInput" accept="image/*" class="sr-only" onchange="addPhoto('now', this)">
+          </label>
+          <button class="photo-clear" id="nowPhotoClear" style="display:none" onclick="clearSlot('now')">✕ Remove photo</button>
+        </div>
         <div class="quick-words" id="nowQuickWords"></div>
         <div id="nowResults"><div class="pic-status">Search above or tap a quick word</div></div>
       </div>
@@ -435,6 +450,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
             onkeydown="if(event.key==='Enter')doSearch('next')">
           <button class="sel-btn next-btn" onclick="doSearch('next')">Go</button>
         </div>
+        <div class="photo-row">
+          <label class="photo-btn">📷 Add your own photo
+            <input type="file" id="nextPhotoInput" accept="image/*" class="sr-only" onchange="addPhoto('next', this)">
+          </label>
+          <button class="photo-clear" id="nextPhotoClear" style="display:none" onclick="clearSlot('next')">✕ Remove photo</button>
+        </div>
         <div class="quick-words" id="nextQuickWords"></div>
         <div id="nextResults"><div class="pic-status">Search above or tap a quick word</div></div>
       </div>
@@ -449,6 +470,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
             placeholder="Search e.g. play, trampoline..."
             onkeydown="if(event.key==='Enter')doSearch('then')">
           <button class="sel-btn" style="background:#16A34A;color:white;border-color:#16A34A" onclick="doSearch('then')">Go</button>
+        </div>
+        <div class="photo-row">
+          <label class="photo-btn">📷 Add your own photo
+            <input type="file" id="thenPhotoInput" accept="image/*" class="sr-only" onchange="addPhoto('then', this)">
+          </label>
+          <button class="photo-clear" id="thenPhotoClear" style="display:none" onclick="clearSlot('then')">✕ Remove photo</button>
         </div>
         <div class="quick-words" id="thenQuickWords"></div>
         <div id="thenResults"><div class="pic-status">Search above or tap a quick word</div></div>
@@ -470,7 +497,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
     <div style="font-size:2.4rem;line-height:1" aria-hidden="true">📱</div>
     <div style="flex:1;min-width:220px">
       <h2 style="font-size:1.25rem;color:#1D4ED8;margin:0 0 6px;font-weight:800">Prefer an app? Now &amp; Next is free on your phone</h2>
-      <p style="margin:0;color:#1A2540;line-height:1.55">The <strong>Now &amp; Next app</strong> works fully offline — perfect for supermarkets, car journeys and anywhere with no signal. Add photo cards of real places and people, lock the board so little fingers can't rearrange it, and install it straight to your home screen. No account, no ads, nothing leaves your device.</p>
+      <p style="margin:0;color:#1A2540;line-height:1.55">The <strong>Now &amp; Next app</strong> works fully offline — perfect for supermarkets, car journeys and anywhere with no signal. Lock the board so little fingers can't rearrange it, swap cards with a single tap, and install it straight to your home screen. No account, no ads, nothing leaves your device.</p>
     </div>
     <a href="https://nownext.helpset.uk" style="display:inline-block;background:#1D4ED8;color:#fff;font-weight:800;padding:12px 22px;border-radius:12px;text-decoration:none;white-space:nowrap">Open the free app →</a>
   </div>
@@ -533,6 +560,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   <section style="margin-bottom:36px">
     <h2 style="font-size:1.6rem;color:#1D4ED8;margin-bottom:14px;font-weight:800">How to use this tool</h2>
     <p style="margin-bottom:14px"><strong>Choose what's "now" and "next."</strong> Click each slot and search for a matching pictogram — type "snack," "school," "bath," "iPad," "park," whatever fits. The tool searches the ARASAAC pictogram library and shows you matching options. Pick the one that fits.</p>
+    <p style="margin-bottom:14px"><strong>Or add your own photo.</strong> Under any slot, tap "Add your own photo" to use a picture from your phone, tablet or camera — a photo of the real place, person or object. For many children a familiar photo is far easier to understand than a symbol, which is exactly why it helps those who find symbols too abstract. Your photos stay on your device, are never uploaded, and are remembered on this device until you remove them.</p>
     <p style="margin-bottom:14px"><strong>Optionally add a "then."</strong> The third slot gives you a Now-Next-Then board, which is useful for difficult transitions where you want to show the child what's coming after the hard bit. You can turn the Then slot off if you only want two steps.</p>
     <p style="margin-bottom:14px"><strong>Customise the appearance.</strong> Different children find different layouts easier — labels above or below the picture, different background colours, different sizes. The defaults work for most children but adjust if your child responds better to something specific.</p>
     <p style="margin-bottom:14px"><strong>Save, print, or display on screen.</strong> Your board saves to your device automatically — close the page and come back later, it'll still be there. Print to make a physical copy you can stick on the fridge or laminate for repeat use. Or just hold up the screen.</p>
@@ -542,7 +570,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   <section style="margin-bottom:36px">
     <h2 style="font-size:1.6rem;color:#1D4ED8;margin-bottom:14px;font-weight:800">Take it with you: the free Now &amp; Next app</h2>
     <p style="margin-bottom:14px">This web tool is built for making and printing boards. Its companion, the <a href="https://nownext.helpset.uk" style="color:#1D4ED8;font-weight:700;text-decoration:underline">Now &amp; Next app</a>, is built for the moments in between — the supermarket queue, the car park, the walk to school. It installs to your phone's home screen and <strong>works completely offline</strong>, so it's there instantly even with no signal, which is exactly when transitions tend to go wrong.</p>
-    <p style="margin-bottom:14px">The app adds two things parents ask for most. <strong>Photo cards:</strong> add a photo of your actual car, your child's real school, or Grandma's front door — for many children a familiar photo communicates far better than a generic symbol. <strong>A child lock:</strong> one tap locks the board so your child can look and tap "Done" without accidentally rearranging everything; holding the padlock for two seconds unlocks it again.</p>
+    <p style="margin-bottom:14px">The app's big extra is a <strong>child lock:</strong> one tap locks the board so your child can look and tap "Done" without accidentally rearranging everything; holding the padlock for two seconds unlocks it again. And just like the app, this page now lets you <strong>add your own photos</strong> — a picture of your actual car, your child's real school, or Grandma's front door, which for many children communicates far better than a generic symbol.</p>
     <p>Like everything on Helpset it's free, with no account, no ads and no tracking — your boards and photos never leave your device. Open <a href="https://nownext.helpset.uk" style="color:#1D4ED8;font-weight:700;text-decoration:underline">nownext.helpset.uk</a> on your phone and choose "Install" (or "Add to Home Screen") to keep it ready for the moments you need it.</p>
   </section>
 
@@ -565,7 +593,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   <section style="margin-bottom:36px">
     <h2 style="font-size:1.6rem;color:#1D4ED8;margin-bottom:14px;font-weight:800">Privacy and your data</h2>
     <p style="margin-bottom:14px">Your boards stay on your device. Helpset does not collect or store any of the boards you build. The only network traffic the tool makes is to ARASAAC's pictogram API to fetch images.</p>
-    <p>Your saved board lives in your browser's local storage. Closing the tab keeps it safe. Clearing your browser data clears your saved boards. Switching devices means starting fresh — though making a new board takes under a minute, so this isn't usually a problem.</p>
+    <p>Your saved board — including any photos you add — lives in your browser's local storage, never on a server. Closing the tab keeps it safe. Clearing your browser data clears your saved boards. Switching devices means starting fresh — though making a new board takes under a minute, so this isn't usually a problem.</p>
   </section>
 
   <section style="margin-bottom:8px">
@@ -949,6 +977,7 @@ function renderBoard() {
     thenLbl.style.fontSize = lblSize;
     thenLbl.textContent = (state.labelPos !== 'none' && state.then) ? state.then.label : '';
   }
+  updatePhotoControls();
 }
 
 // ══════════════════════════════════════════
@@ -1015,6 +1044,10 @@ function doPrint() {
   const sizeMap = {small:'100pt', standard:'150pt', large:'210pt'};
   const imgSize = sizeMap[state.size] || '150pt';
   const lblSize = {small:'16pt', standard:'22pt', large:'30pt'}[state.size] || '22pt';
+  const usesArasaac = [state.now, state.next, state.then].some(sl => sl && !sl.photo);
+  const creditHtml = usesArasaac
+    ? `<div class="credit">Pictograms: ARASAAC © Gobierno de Aragón · CC BY-NC-SA · Created by Sergio Palao · helpset.uk</div>`
+    : `<div class="credit">helpset.uk</div>`;
 
   function panelHtml(slot, c, title) {
     const labelHtml = state.labelPos !== 'none' && slot
@@ -1060,9 +1093,7 @@ function doPrint() {
   ${panelHtml(state.next, nextC, 'NEXT')}
   ${state.then ? `<div class="divider">→</div>${panelHtml(state.then, thenC, 'THEN')}` : ''}
 </div>
-<div class="credit">
-  Pictograms: ARASAAC © Gobierno de Aragón · CC BY-NC-SA · Created by Sergio Palao · helpset.uk
-</div>
+${creditHtml}
 </div>
 </div>
 </body></html>`;
@@ -1099,6 +1130,66 @@ function showToast(msg) {
 }
 function escHtml(s) {
   return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ══════════════════════════════════════════
+// OWN PHOTOS
+// ══════════════════════════════════════════
+function photoFileToDataURL(file, maxDim, cb){
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!w || !h) { cb(null); return; }
+      if (w > h) { if (w > maxDim){ h = Math.round(h * maxDim / w); w = maxDim; } }
+      else { if (h > maxDim){ w = Math.round(w * maxDim / h); h = maxDim; } }
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      try { cb(c.toDataURL('image/jpeg', 0.82)); } catch(err){ cb(null); }
+    };
+    img.onerror = () => cb(null);
+    img.src = e.target.result;
+  };
+  reader.onerror = () => cb(null);
+  reader.readAsDataURL(file);
+}
+
+function addPhoto(side, input){
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (!file.type || file.type.indexOf('image/') !== 0) {
+    showToast('⚠️ Please choose an image file');
+    input.value = '';
+    return;
+  }
+  showToast('⏳ Adding photo…');
+  photoFileToDataURL(file, 600, dataUrl => {
+    input.value = '';
+    if (!dataUrl) { showToast('⚠️ Sorry, that image could not be read'); return; }
+    state[side] = { pictogramId: null, photo: true, imageUrl: dataUrl, label: '' };
+    renderBoard();
+    saveState();
+    const sideLabel = side === 'now' ? 'NOW' : side === 'next' ? 'NEXT' : 'THEN';
+    showToast('✓ Photo added to ' + sideLabel);
+  });
+}
+
+function clearSlot(side){
+  state[side] = null;
+  renderBoard();
+  saveState();
+  showToast('✕ Photo removed');
+}
+
+function updatePhotoControls(){
+  ['now','next','then'].forEach(side => {
+    const btn = document.getElementById(side + 'PhotoClear');
+    if (btn) btn.style.display = (state[side] && state[side].photo) ? 'inline-flex' : 'none';
+  });
 }
 
 init();
