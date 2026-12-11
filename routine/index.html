@@ -145,6 +145,8 @@ body.large-text .card-emoji{font-size:2.4rem}
 .card-color-bar{width:10px;flex-shrink:0;border-radius:0}
 .card-body{flex:1;padding:14px 16px;display:flex;align-items:center;gap:14px;min-width:0}
 .card-emoji{font-size:1.9rem;line-height:1;flex-shrink:0;transition:transform 0.2s}
+.card-photo{width:48px;height:48px;border-radius:12px;object-fit:cover;flex-shrink:0;border:2px solid var(--border)}
+body.large-text .card-photo{width:64px;height:64px}
 .routine-card:hover .card-emoji{transform:scale(1.12)}
 .card-content{flex:1;min-width:0}
 .card-title{font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:var(--ink);line-height:1.2}
@@ -207,6 +209,10 @@ body.large-text .card-emoji{font-size:2.4rem}
 .ep-btn:hover{background:var(--surface2);transform:scale(1.15)}
 .ep-btn.selected{background:var(--accent2);border-color:#1C3A2F}
 .emoji-preview{font-size:2rem;min-width:40px;text-align:center;line-height:1;align-self:flex-end;padding-bottom:6px}
+.emoji-preview img{width:42px;height:42px;object-fit:cover;border-radius:9px;display:block}
+.photo-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.photo-upload-btn{cursor:pointer}
+.ft-emoji img{width:72px;height:72px;object-fit:cover;border-radius:14px;display:inline-block}
 
 /* ===== COLOR PICKER ===== */
 .color-swatches{display:flex;gap:8px;flex-wrap:wrap}
@@ -515,6 +521,18 @@ body.large-text .card-emoji{font-size:2.4rem}
           <div class="emoji-preview" id="emojiPreview" aria-live="polite" aria-label="Selected emoji">🌟</div>
         </div>
       </div>
+      <div class="form-row" style="margin-top:2px">
+        <div class="form-group" style="min-width:100%">
+          <label>Or add your own photo</label>
+          <div class="photo-controls">
+            <label class="btn btn-ghost btn-sm photo-upload-btn">📷 Choose photo
+              <input type="file" id="inp-photo" accept="image/*" class="sr-only">
+            </label>
+            <button type="button" class="btn btn-danger btn-sm" id="removePhotoBtn" style="display:none">✕ Remove photo</button>
+            <span style="font-size:0.75rem;color:var(--muted);flex:1;min-width:160px">A real photo replaces the emoji on this step — ideal for children who find symbols too abstract. Stays on your device.</span>
+          </div>
+        </div>
+      </div>
       <div class="form-row" style="margin-top:6px">
         <div class="form-group">
           <label>Background Colour</label>
@@ -695,6 +713,7 @@ let state = {
   editingId: null,
   selectedEmoji: '🌟',
   selectedColor: COLOR_OPTIONS[0],
+  selectedPhoto: null,
 };
 
 // Load from localStorage
@@ -763,7 +782,7 @@ function renderSchedule() {
       <div class="card-color-bar" style="background:${card.color.bar}" aria-hidden="true"></div>
       <div class="card-drag-handle" aria-hidden="true" title="Drag to reorder">⣿</div>
       <div class="card-body" style="background:${card.color.value}">
-        <div class="card-emoji" role="img" aria-label="${card.emoji}">${card.emoji}</div>
+        ${card.photo ? `<img class="card-photo" src="${card.photo}" alt="${escHtml(card.title)}">` : `<div class="card-emoji" role="img" aria-label="${card.emoji}">${card.emoji}</div>`}
         <div class="card-content">
           <div class="card-title">${escHtml(card.title)}</div>
           ${timeHtml}
@@ -842,7 +861,7 @@ function renderFT() {
   if (first) {
     fc.style.background = first.color.value;
     fc.style.borderColor = first.color.bar;
-    document.getElementById('ftFirstEmoji').textContent = first.emoji;
+    setFtFace('ftFirstEmoji', first);
     document.getElementById('ftFirstTitle').textContent = first.title;
   } else {
     document.getElementById('ftFirstEmoji').textContent = '?';
@@ -853,7 +872,7 @@ function renderFT() {
   if (then) {
     tc.style.background = then.color.value;
     tc.style.borderColor = then.color.bar;
-    document.getElementById('ftThenEmoji').textContent = then.emoji;
+    setFtFace('ftThenEmoji', then);
     document.getElementById('ftThenTitle').textContent = then.title;
   } else {
     document.getElementById('ftThenEmoji').textContent = '?';
@@ -878,18 +897,83 @@ function buildEmojiPicker() {
     btn.textContent = e;
     btn.setAttribute('aria-label', `Emoji ${e}`);
     btn.setAttribute('type','button');
-    btn.addEventListener('click', () => selectEmoji(e));
+    btn.addEventListener('click', () => selectEmoji(e, true));
     picker.appendChild(btn);
   });
   selectEmoji(state.selectedEmoji);
 }
 
-function selectEmoji(e) {
+function selectEmoji(e, fromUser) {
   state.selectedEmoji = e;
-  document.getElementById('emojiPreview').textContent = e;
+  if (fromUser) state.selectedPhoto = null;
   document.querySelectorAll('.ep-btn').forEach(btn => {
     btn.classList.toggle('selected', btn.textContent === e);
   });
+  updateEmojiPreview();
+}
+
+// ---- OWN PHOTO on a step ----
+function updateEmojiPreview() {
+  const prev = document.getElementById('emojiPreview');
+  const rm = document.getElementById('removePhotoBtn');
+  if (!prev) return;
+  if (state.selectedPhoto) {
+    prev.innerHTML = '<img src="' + state.selectedPhoto + '" alt="Selected photo">';
+    if (rm) rm.style.display = '';
+    document.querySelectorAll('.ep-btn').forEach(b => b.classList.remove('selected'));
+  } else {
+    prev.textContent = state.selectedEmoji;
+    if (rm) rm.style.display = 'none';
+  }
+}
+
+function photoFileToDataURL(file, maxDim, cb){
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!w || !h) { cb(null); return; }
+      if (w > h) { if (w > maxDim){ h = Math.round(h*maxDim/w); w = maxDim; } }
+      else { if (h > maxDim){ w = Math.round(w*maxDim/h); h = maxDim; } }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0,0,w,h);
+      ctx.drawImage(img,0,0,w,h);
+      try { cb(c.toDataURL('image/jpeg',0.82)); } catch(err){ cb(null); }
+    };
+    img.onerror = () => cb(null);
+    img.src = ev.target.result;
+  };
+  reader.onerror = () => cb(null);
+  reader.readAsDataURL(file);
+}
+
+function handlePhotoInput(input){
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (!file.type || file.type.indexOf('image/') !== 0) { showToast('⚠️ Please choose an image file'); input.value=''; return; }
+  showToast('⏳ Adding photo…');
+  photoFileToDataURL(file, 400, dataUrl => {
+    input.value = '';
+    if (!dataUrl) { showToast('⚠️ Sorry, that image could not be read'); return; }
+    state.selectedPhoto = dataUrl;
+    updateEmojiPreview();
+    showToast('✓ Photo added to this step');
+  });
+}
+
+function clearPhoto(){
+  state.selectedPhoto = null;
+  const pf = document.getElementById('inp-photo'); if (pf) pf.value='';
+  selectEmoji(state.selectedEmoji);
+}
+
+function setFtFace(id, card){
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (card && card.photo) { el.innerHTML = '<img src="' + card.photo + '" alt="">'; }
+  else { el.textContent = card ? card.emoji : '?'; }
 }
 
 function buildColorPicker() {
@@ -929,6 +1013,8 @@ function showForm(clear=true) {
     document.getElementById('inp-title').value = '';
     document.getElementById('inp-time').value = '';
     document.getElementById('inp-notes').value = '';
+    state.selectedPhoto = null;
+    const pf = document.getElementById('inp-photo'); if (pf) pf.value = '';
     selectEmoji('🌟');
     selectColor(COLOR_OPTIONS[0]);
   }
@@ -951,6 +1037,8 @@ document.getElementById('addCardBtn').addEventListener('click', () => {
 });
 
 document.getElementById('cancelForm').addEventListener('click', hideForm);
+document.getElementById('inp-photo').addEventListener('change', function(){ handlePhotoInput(this); });
+document.getElementById('removePhotoBtn').addEventListener('click', clearPhoto);
 
 document.getElementById('saveCard').addEventListener('click', () => {
   const title = document.getElementById('inp-title').value.trim();
@@ -966,6 +1054,7 @@ document.getElementById('saveCard').addEventListener('click', () => {
     notes: document.getElementById('inp-notes').value.trim(),
     emoji: state.selectedEmoji,
     color: state.selectedColor,
+    photo: state.selectedPhoto || null,
   };
   if (state.editingId) {
     const idx = state.cards.findIndex(c=>c.id===state.editingId);
@@ -1005,6 +1094,8 @@ function editCard(id) {
   document.getElementById('inp-title').value = card.title;
   document.getElementById('inp-time').value = card.time||'';
   document.getElementById('inp-notes').value = card.notes||'';
+  state.selectedPhoto = card.photo || null;
+  const pf = document.getElementById('inp-photo'); if (pf) pf.value = '';
   selectEmoji(card.emoji);
   selectColor(card.color);
 }
@@ -1162,7 +1253,7 @@ document.getElementById('printBtn').addEventListener('click', () => {
     const timeRow  = state.showTimes && card.time ? `<div class="pt">&#128336; ${card.time}</div>` : '';
     const notesRow = card.notes ? `<div class="pn">${card.notes}</div>` : '';
     return `<div class="pc" style="border-left:8pt solid ${bar};background:${bg}">
-      <div class="pe">${card.emoji}</div>
+      <div class="pe">${card.photo ? `<img src="${card.photo}" style="width:30pt;height:30pt;object-fit:cover;border-radius:6pt">` : card.emoji}</div>
       <div class="pd"><div class="ph">${card.title}</div>${timeRow}${notesRow}</div>
       <div class="pnum">${i + 1}</div>
     </div>`;
@@ -1179,7 +1270,7 @@ document.getElementById('printBtn').addEventListener('click', () => {
     const makeFTCard = (card, label, defaultBorder, defaultBg) => {
       const bar   = card && card.color && card.color.bar   ? card.color.bar   : defaultBorder;
       const bg    = card && card.color && card.color.value ? card.color.value : defaultBg;
-      const emoji = card ? card.emoji : '?';
+      const emoji = card ? (card.photo ? `<img src="${card.photo}" style="width:54pt;height:54pt;object-fit:cover;border-radius:10pt">` : card.emoji) : '?';
       const title = card ? card.title : 'Not selected';
       const time  = card && state.showTimes && card.time
         ? `<div class="fttime">&#128336; ${card.time}</div>` : '';
@@ -1377,7 +1468,7 @@ document.getElementById('toggleLargeText').setAttribute('aria-pressed', state.la
   <p style="color:#4A6B5E;margin-bottom:1rem;">Ready-made <a href="/printable-routines/">routine charts</a> are quick to use but may not match your child's specific morning, which might include unusual steps, a particular order, or activities that generic charts do not cover. A routine builder lets you create something tailored — your child's actual routine, in the right order, with the right pictures and words for them. That specificity matters: a routine the child recognises as their own is far more likely to be followed than one that roughly approximates what they do.</p>
 
   <h2 style="font-family:'Baloo 2',cursive;font-size:1.5rem;color:#1C3A2F;margin-bottom:0.7rem;font-weight:700;margin-top:1.8rem;">How to use the visual routine builder</h2>
-  <p style="color:#4A6B5E;margin-bottom:1rem;">Add each step of the routine in order, choosing an emoji or picture, a label, and an optional time. Adjust colours and text size to make it as clear as possible for your child. When you are happy with it, print it out and laminate it — or display it on a tablet or screen at the relevant point in the day. Involve the child in building their routine where possible; children who help create their routine are more likely to engage with it.</p>
+  <p style="color:#4A6B5E;margin-bottom:1rem;">Add each step of the routine in order, choosing an emoji or your own photo, a label, and an optional time. Adjust colours and text size to make it as clear as possible for your child. When you are happy with it, print it out and laminate it — or display it on a tablet or screen at the relevant point in the day. Involve the child in building their routine where possible; children who help create their routine are more likely to engage with it.</p>
   <p style="color:#4A6B5E;">Free, private, no account needed. Works on any device. <a href="https://helpset.uk/" style="color:#007A3C;">See all free Helpset tools →</a></p>
 
 </section>
