@@ -90,6 +90,10 @@
       box-shadow:0 0 0 3px rgba(16,185,129,.2); }
     .char-btn svg { display:block; margin:0 auto 5px; width:52px; height:52px; }
     .char-btn .char-name { font-size:.68rem; font-weight:800; color:var(--ink2); }
+    .companion-thumb { width:52px; height:52px; border-radius:50%; object-fit:cover; margin:0 auto 5px; display:block; }
+    .char-btn.active .companion-thumb { box-shadow:0 0 0 2px var(--green); }
+    .photo-mini { font-family:var(--font-body); font-size:.76rem; font-weight:700; color:var(--ink2); background:var(--bg); border:1.5px solid var(--border2); border-radius:20px; padding:5px 12px; cursor:pointer; transition:all .14s; }
+    .photo-mini:hover { border-color:var(--green); color:var(--green-d); }
     .char-btn.active .char-name { color:#065f46; }
 
     /* Duration */
@@ -341,6 +345,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 
     <label class="field-label">Choose your companion</label>
     <div class="char-grid" id="charGrid"></div>
+    <input type="file" id="companionPhotoInput" accept="image/*" class="sr-only">
+    <div id="photoControls" style="display:flex;gap:10px;justify-content:center;margin:-6px 0 16px"></div>
 
     <label class="field-label" for="taskInput">What are you working on?</label>
     <input type="text" class="task-input" id="taskInput"
@@ -1087,7 +1093,70 @@ const state = {
   sessionsToday: 0,
   breakShown: false,
   currentMood: 'base', // base | happy | pause
+  companionPhoto: null,
 };
+
+// ── Your-own-photo companion ──
+const PHOTO_CHAR = { id:'photo', name:'You', emoji:'\u{1F4F7}',
+  say:{ focus:"Let's focus together \u{1F4AA}", half:"Halfway there \u2014 keep going!", done:"You did it! \u{1F389}", pause:"Taking a breather?" } };
+const CSTORE = 'helpset_bodydouble_companion_v1';
+function saveCompanion(){ try{ localStorage.setItem(CSTORE, JSON.stringify({charId:state.charId, photo:state.companionPhoto})); }catch(e){} }
+function loadCompanion(){ try{ const raw=localStorage.getItem(CSTORE); if(raw){ const o=JSON.parse(raw); if(o.photo) state.companionPhoto=o.photo; if(o.charId) state.charId=o.charId; if(state.charId==='photo' && !state.companionPhoto) state.charId='dog'; } }catch(e){} }
+function companionInner(mood, px){
+  if (state.charId === 'photo' && state.companionPhoto) {
+    return `<img src="${state.companionPhoto}" alt="Your companion" style="width:${px}px;height:${px}px;object-fit:cover;border-radius:50%;border:4px solid var(--green-l)">`;
+  }
+  const ch = getChar();
+  return `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}">${ch.svg[mood] || ch.svg.base}</svg>`;
+}
+function triggerPhotoUpload(){ const i=document.getElementById('companionPhotoInput'); if(i) i.click(); }
+function photoFileToDataURL(file, maxDim, cb){
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const im = new Image();
+    im.onload = () => {
+      let w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+      if (!w || !h) { cb(null); return; }
+      if (w > h) { if (w > maxDim){ h = Math.round(h*maxDim/w); w = maxDim; } }
+      else { if (h > maxDim){ w = Math.round(w*maxDim/h); h = maxDim; } }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0,0,w,h); cx.drawImage(im,0,0,w,h);
+      try { cb(c.toDataURL('image/jpeg',0.85)); } catch(err){ cb(null); }
+    };
+    im.onerror = () => cb(null);
+    im.src = ev.target.result;
+  };
+  reader.onerror = () => cb(null);
+  reader.readAsDataURL(file);
+}
+function handleCompanionPhoto(input){
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (!file.type || file.type.indexOf('image/') !== 0) { input.value=''; return; }
+  photoFileToDataURL(file, 320, d => {
+    input.value='';
+    if(!d) return;
+    state.companionPhoto = d;
+    state.charId = 'photo';
+    buildCharGrid();
+    updateStartBtn();
+    saveCompanion();
+  });
+}
+function removeCompanionPhoto(){
+  state.companionPhoto = null;
+  if (state.charId === 'photo') state.charId = 'dog';
+  buildCharGrid();
+  updateStartBtn();
+  saveCompanion();
+}
+function renderPhotoControls(){
+  const el = document.getElementById('photoControls');
+  if (!el) return;
+  el.innerHTML = state.companionPhoto
+    ? `<button type="button" class="photo-mini" onclick="triggerPhotoUpload()">\u{1F504} Change your photo</button><button type="button" class="photo-mini" onclick="removeCompanionPhoto()">\u2715 Remove</button>`
+    : '';
+}
 
 // ── Build character picker ──
 function buildCharGrid() {
@@ -1101,17 +1170,30 @@ function buildCharGrid() {
                      <div class="char-name">${ch.name}</div>`;
     grid.appendChild(btn);
   });
+  // Your-own-photo tile
+  const pbtn = document.createElement('button');
+  if (state.companionPhoto) {
+    pbtn.className = 'char-btn' + (state.charId === 'photo' ? ' active' : '');
+    pbtn.onclick = () => selectChar('photo');
+    pbtn.innerHTML = `<img class="companion-thumb" src="${state.companionPhoto}" alt="Your photo"><div class="char-name">You</div>`;
+  } else {
+    pbtn.className = 'char-btn';
+    pbtn.type = 'button';
+    pbtn.onclick = triggerPhotoUpload;
+    pbtn.innerHTML = `<div style="font-size:1.7rem;height:52px;line-height:52px">\u{1F4F7}</div><div class="char-name">Your photo</div>`;
+  }
+  grid.appendChild(pbtn);
+  renderPhotoControls();
 }
 
 function selectChar(id) {
   state.charId = id;
-  document.querySelectorAll('.char-btn').forEach((b,i) => {
-    b.classList.toggle('active', CHARS[i].id === id);
-  });
+  buildCharGrid();
   updateStartBtn();
+  saveCompanion();
 }
 
-function getChar() { return CHARS.find(c => c.id === state.charId); }
+function getChar() { return state.charId === 'photo' ? PHOTO_CHAR : (CHARS.find(c => c.id === state.charId) || CHARS[0]); }
 
 function svgFor(mood) {
   const ch = getChar();
@@ -1125,14 +1207,13 @@ function setCompanionMood(mood, bubble) {
   if (!wrap) return;
 
   const anim = mood === 'happy' ? 'anim-celebrate' : mood === 'pause' ? '' : 'anim-breathe';
-  wrap.innerHTML = `<div class="${anim}" style="width:140px;height:140px">${svgFor(mood)}</div>`;
+  wrap.innerHTML = `<div class="${anim}" style="width:140px;height:140px">${companionInner(mood,140)}</div>`;
   document.getElementById('companionName').textContent = ch.name;
   if (bubble) document.getElementById('companionBubble').textContent = bubble;
 
   // Also update fullscreen
   const fsChar = document.getElementById('fsChar');
-  if (fsChar) fsChar.innerHTML = `<div class="${anim}" style="width:180px;height:180px">
-    <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" width="180" height="180">${svgFor(mood)}</svg></div>`;
+  if (fsChar) fsChar.innerHTML = `<div class="${anim}" style="width:180px;height:180px">${companionInner(mood,180)}</div>`;
   if (bubble) {
     const fsBubble = document.getElementById('fsBubble');
     if (fsBubble) fsBubble.textContent = bubble;
@@ -1281,8 +1362,7 @@ function finish() {
 
   // Build done card with celebrating companion
   const doneChar = document.getElementById('doneChar');
-  doneChar.innerHTML = `<div class="anim-celebrate" style="width:120px;height:120px">
-    <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" width="120" height="120">${ch.svg.happy || ch.svg.base}</svg></div>`;
+  doneChar.innerHTML = `<div class="anim-celebrate" style="width:120px;height:120px">${companionInner('happy',120)}</div>`;
   document.getElementById('doneTask').innerHTML =
     `${ch.name} worked with you for <strong>${state.selectedMins} minutes</strong> on <strong>${esc(state.task)}</strong>!`;
   document.getElementById('doneCard').classList.add('show');
@@ -1315,8 +1395,7 @@ function enterFs() {
   document.getElementById('fsOverlay').classList.add('show');
   const ch = getChar();
   const fsChar = document.getElementById('fsChar');
-  fsChar.innerHTML = `<div class="anim-breathe" style="width:180px;height:180px">
-    <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" width="180" height="180">${ch.svg.base}</svg></div>`;
+  fsChar.innerHTML = `<div class="anim-breathe" style="width:180px;height:180px">${companionInner('base',180)}</div>`;
   renderTimer();
 }
 function exitFs() { document.getElementById('fsOverlay').classList.remove('show'); }
@@ -1340,8 +1419,10 @@ function playFanfare() {
 function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 // Init
+loadCompanion();
 buildCharGrid();
 updateStartBtn();
+document.getElementById('companionPhotoInput').addEventListener('change', function(){ handleCompanionPhoto(this); });
 </script>
 
 <!-- SEO CONTENT -->
@@ -1354,7 +1435,7 @@ updateStartBtn();
   <p style="color:#4a5568;margin-bottom:1rem;">The ADHD brain is novelty-driven and heavily influenced by external stimulation. Working alone in a quiet room removes the external input the brain needs to stay engaged, leading to mind-wandering, distraction and the particular ADHD paralysis of knowing you need to do something but being completely unable to start. The presence of another person — even virtually, even through a screen — provides just enough external stimulation to keep the brain engaged without being so distracting that it derails focus. It is a surprisingly powerful effect for something so simple.</p>
 
   <h2 style="font-family:'Baloo 2',cursive;font-size:1.5rem;color:#0f1a2e;margin-bottom:0.7rem;font-weight:700;margin-top:1.8rem;">How to use the body doubling timer</h2>
-  <p style="color:#4a5568;margin-bottom:1rem;">Set your task, choose a work duration and start the timer. The tool provides a virtual co-working presence — a calm, focused environment with optional background sound — to simulate the effect of working alongside someone. Use it for homework, reading, creative tasks, or any job the child finds hard to start or finish alone. If the task itself feels too big to begin, break it into small steps first with the <a href="/task-helper-netlify/">task helper</a>. Works well paired with a short break between sessions.</p>
+  <p style="color:#4a5568;margin-bottom:1rem;">Set your task, choose a work duration and start the timer. The tool provides a virtual co-working presence — a calm, focused environment with optional background sound — to simulate the effect of working alongside someone. You can pick a friendly animated companion, or add your own photo of a real person (a parent, friend or favourite face) to work alongside. Use it for homework, reading, creative tasks, or any job the child finds hard to start or finish alone. If the task itself feels too big to begin, break it into small steps first with the <a href="/task-helper-netlify/">task helper</a>. Works well paired with a short break between sessions.</p>
   <p style="color:#4a5568;">Free, private, works on any device. No account needed. <a href="https://helpset.uk/" style="color:#0a7c56;">See all free Helpset tools →</a></p>
 
 </section>
