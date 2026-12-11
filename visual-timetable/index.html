@@ -190,6 +190,7 @@ input,select,textarea{font-family:var(--font-body)}
 .slot-card.empty:hover{border-color:#3BAA7A;background:#EAF7F1}
 .slot-card-inner{display:flex;align-items:flex-start;gap:7px}
 .slot-emoji{font-size:1.2rem;flex-shrink:0;line-height:1}
+.slot-photo{width:34px;height:34px;object-fit:cover;border-radius:7px;flex-shrink:0}
 .slot-info{flex:1;min-width:0}
 .slot-subject{font-size:0.82rem;font-weight:700;color:inherit;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slot-time{font-size:0.68rem;font-weight:600;opacity:0.65;margin-top:2px}
@@ -443,6 +444,17 @@ input,select,textarea{font-family:var(--font-body)}
         <label>Notes</label>
         <textarea id="modalNotes" placeholder="e.g. 1:1 reading, sensory break after, modified task..."></textarea>
       </div>
+      <div class="field">
+        <label>Your own photo (optional)</label>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <label class="btn-cancel" style="cursor:pointer;margin:0">📷 Choose photo
+            <input type="file" id="modalPhoto" accept="image/*" class="sr-only">
+          </label>
+          <img id="modalPhotoPreview" src="" alt="" style="display:none;width:46px;height:46px;object-fit:cover;border-radius:9px;border:1.5px solid var(--border2)">
+          <button type="button" class="btn-cancel" id="modalPhotoRemove" style="display:none;margin:0">✕ Remove</button>
+        </div>
+        <span style="font-size:0.72rem;color:var(--muted);line-height:1.4">A real photo replaces the subject icon on this slot — e.g. the actual teacher, room or activity. Ideal for anyone who finds symbols too abstract. Stays on your device.</span>
+      </div>
     </div>
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal()">Cancel</button>
@@ -687,7 +699,7 @@ function renderSlotCard(slot, time, mini) {
   return `<div class="slot-card" style="background:${subj.light};color:${subj.color};border-color:${subj.color}30">
     <button class="slot-del" onclick="event.stopPropagation();clearSlot(${editCtx?.day ?? 0})" title="Clear" aria-label="Clear slot">✕</button>
     <div class="slot-card-inner">
-      <span class="slot-emoji">${subj.emoji}</span>
+      ${slot.photo ? `<img class="slot-photo" src="${slot.photo}" alt="">` : `<span class="slot-emoji">${subj.emoji}</span>`}
       <div class="slot-info">
         <div class="slot-subject">${subj.name}</div>
         ${timeStr ? `<div class="slot-time">${timeStr}</div>` : ''}
@@ -706,7 +718,7 @@ function renderWeekSlotCard(slot, time) {
   const subj = SUBJECTS.find(s => s.id === slot.subjectId) || SUBJECTS[14];
   const ta = slot.ta ? `<div class="wsc-ta">🟢 TA</div>` : '';
   return `<div class="week-slot-card" style="background:${subj.light};color:${subj.color}">
-    <div class="wsc-subject">${subj.emoji} ${subj.name}</div>
+    <div class="wsc-subject">${slot.photo ? `<img src="${slot.photo}" style="width:14px;height:14px;object-fit:cover;border-radius:3px;vertical-align:-2px">` : subj.emoji} ${subj.name}</div>
     ${time.start ? `<div class="wsc-time">${time.start}</div>` : ''}
     ${ta}
   </div>`;
@@ -735,6 +747,9 @@ function openModal(dayIdx, slotIdx) {
     b.classList.toggle('selected', b.dataset.subj === slot?.subjectId);
   });
 
+  modalPhoto = slot?.photo || null;
+  updateModalPhotoPreview();
+
   document.getElementById('slotModal').classList.add('open');
   document.addEventListener('keydown', onModalKey);
 }
@@ -754,15 +769,16 @@ function selectSubject(id) {
 
 function saveSlot() {
   const selected = document.querySelector('.subj-pick-btn.selected');
-  if (!selected) { showToast('⚠️ Please choose a subject'); return; }
+  if (!selected && !modalPhoto) { showToast('⚠️ Please choose a subject or add a photo'); return; }
 
   state.timetable[editCtx.day][editCtx.slot] = {
-    subjectId: selected.dataset.subj,
+    subjectId: selected ? selected.dataset.subj : 'other',
     startOverride: document.getElementById('modalStart').value,
     endOverride:   document.getElementById('modalEnd').value,
     room:  document.getElementById('modalRoom').value.trim(),
     ta:    document.getElementById('modalTA').checked,
     notes: document.getElementById('modalNotes').value.trim(),
+    photo: modalPhoto || null,
   };
 
   closeModal();
@@ -850,8 +866,9 @@ function doPrint() {
       const ta = slot.ta ? `<div class="ta-tag">TA</div>` : '';
       const room = slot.room ? `<div class="room-tag">📍${slot.room}</div>` : '';
       const notes = slot.notes ? `<div class="notes-tag">${slot.notes}</div>` : '';
+      const face = slot.photo ? `<img src="${slot.photo}" style="width:16pt;height:16pt;object-fit:cover;border-radius:3pt;vertical-align:-3pt">` : s.emoji;
       return `<td style="background:${s.light};border-left:4pt solid ${s.color}">
-        <div class="subj-name">${s.emoji} ${s.name}</div>
+        <div class="subj-name">${face} ${s.name}</div>
         ${room}${ta}${notes}
       </td>`;
     }).join('');
@@ -935,9 +952,52 @@ function escHtml(s) {
   return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
+// ══════════════════════════════════════════
+// OWN PHOTO on a slot
+// ══════════════════════════════════════════
+let modalPhoto = null;
+function updateModalPhotoPreview(){
+  const img = document.getElementById('modalPhotoPreview');
+  const rm = document.getElementById('modalPhotoRemove');
+  if (!img) return;
+  if (modalPhoto) { img.src = modalPhoto; img.style.display=''; if(rm) rm.style.display=''; }
+  else { img.src=''; img.style.display='none'; if(rm) rm.style.display='none'; }
+}
+function photoFileToDataURL(file, maxDim, cb){
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const im = new Image();
+    im.onload = () => {
+      let w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+      if (!w || !h) { cb(null); return; }
+      if (w > h) { if (w > maxDim){ h = Math.round(h*maxDim/w); w = maxDim; } }
+      else { if (h > maxDim){ w = Math.round(w*maxDim/h); h = maxDim; } }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0,0,w,h);
+      ctx.drawImage(im,0,0,w,h);
+      try { cb(c.toDataURL('image/jpeg',0.82)); } catch(err){ cb(null); }
+    };
+    im.onerror = () => cb(null);
+    im.src = ev.target.result;
+  };
+  reader.onerror = () => cb(null);
+  reader.readAsDataURL(file);
+}
+function handleModalPhoto(input){
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (!file.type || file.type.indexOf('image/') !== 0) { showToast('⚠️ Please choose an image file'); input.value=''; return; }
+  showToast('⏳ Adding photo…');
+  photoFileToDataURL(file, 400, d => { input.value=''; if(!d){ showToast('⚠️ Could not read that image'); return; } modalPhoto = d; updateModalPhotoPreview(); });
+}
+function removeModalPhoto(){ modalPhoto = null; const i=document.getElementById('modalPhoto'); if(i) i.value=''; updateModalPhotoPreview(); }
+
 // On day selector, hide in week view
 document.getElementById('daySelector').style.display = state.view === 'week' ? 'none' : 'flex';
 
+document.getElementById('modalPhoto').addEventListener('change', function(){ handleModalPhoto(this); });
+document.getElementById('modalPhotoRemove').addEventListener('click', removeModalPhoto);
 init();
 </script>
 
@@ -951,7 +1011,7 @@ init();
   <p style="color:#4A4A6A;margin-bottom:1rem;">Much of the anxiety autistic children experience around daily life is rooted in uncertainty — not knowing what is happening next, how long something will last, or whether something unexpected might occur. A visual timetable answers those questions before they become anxiety. When a child can look at their timetable and see that after lunch comes reading time and then PE, the day becomes predictable rather than threatening. Changes to the timetable can be communicated by updating the visual — a much gentler way to introduce unexpected changes than a verbal announcement.</p>
 
   <h2 style="font-family:'DM Serif Display',serif;font-size:1.5rem;color:#1A1A2E;margin-bottom:0.7rem;font-weight:400;margin-top:1.8rem;">How to use the visual timetable builder</h2>
-  <p style="color:#4A4A6A;margin-bottom:1rem;">Add activities for each time slot across the day or week, choose colours for different types of activity, and add pictures or emojis to make each slot instantly recognisable. Build a day view for younger children or a full week view for older ones. For a single tricky transition rather than the whole day, a <a href="/now-next-board/">now &amp; next board</a> is often simpler. Print it out and display it at the child's eye level — on the fridge, next to their bedroom door, or in their school bag. Review and update it with the child at the start of each week so they feel involved and informed.</p>
+  <p style="color:#4A4A6A;margin-bottom:1rem;">Add activities for each time slot across the day or week, choose colours for different types of activity, and add pictures, emojis or your own photo (a real photo of the teacher, room or activity) to make each slot instantly recognisable. Build a day view for younger children or a full week view for older ones. For a single tricky transition rather than the whole day, a <a href="/now-next-board/">now &amp; next board</a> is often simpler. Print it out and display it at the child's eye level — on the fridge, next to their bedroom door, or in their school bag. Review and update it with the child at the start of each week so they feel involved and informed.</p>
   <p style="color:#4A4A6A;">Free, private, no account needed. Works on any device. <a href="https://helpset.uk/" style="color:#5B4FCF;">See all free Helpset tools →</a></p>
 
 </section>
