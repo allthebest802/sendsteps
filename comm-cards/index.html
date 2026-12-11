@@ -338,6 +338,17 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
       </div>
     </div>
 
+    <!-- YOUR OWN PHOTO -->
+    <div class="panel">
+      <div class="panel-head">📷 Your own photo</div>
+      <div class="panel-body">
+        <label class="btn btn-green btn-sm" style="width:100%;justify-content:center;cursor:pointer">📷 Add a photo card
+          <input type="file" id="photoInput" accept="image/*" class="sr-only">
+        </label>
+        <p style="font-size:0.72rem;color:var(--muted);margin-top:8px;line-height:1.45">Use a real photo — your child's actual cup, their toilet, or a familiar face. Ideal for anyone who finds symbols too abstract. Photos stay on your device.</p>
+      </div>
+    </div>
+
     <!-- CARD SETTINGS -->
     <div class="panel">
       <div class="panel-head">⚙️ Card settings</div>
@@ -444,6 +455,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
     <p style="margin-bottom:14px">You may have come across the terms <strong>PECS</strong> (Picture Exchange Communication System) and <strong>AAC</strong> (Augmentative and Alternative Communication). Both are bigger frameworks for using visuals to support communication, and both have specific methodologies that go well beyond just having cards available.</p>
     <p style="margin-bottom:14px">PECS specifically is a structured six-phase programme developed by Bondy and Frost in the 1980s. It teaches children to initiate communication by handing a card to a partner in exchange for a desired item. PECS training typically requires a qualified practitioner, and the cards used are part of a deliberate teaching sequence.</p>
     <p style="margin-bottom:14px">AAC is a broader term covering everything from low-tech card systems to high-tech speech-generating devices. Many SEN children use a mix — physical cards for some contexts, an iPad app for others.</p>
+    <p style="margin-bottom:14px"><strong>Talking Mats</strong> is another approach you may come across. It's a registered communication framework (a Scottish social enterprise, developed at the University of Stirling) that uses a mat with a visual scale along the top — for example <em>like → unsure → don't like</em>, or <em>going well → not sure → not going well</em>. The person places picture symbols along that scale to show their views about a topic, so it helps someone express an <em>opinion</em> rather than just name a need. It's widely used by speech and language therapists and in learning-disability and dementia support. "Talking Mats" is their trademark, and Talking Mats Ltd provides its own training and purchasable resources — this tool isn't affiliated with them. You can, however, make your own simple version of the same idea: print a set of picture cards here, draw a scale across the top of a sheet of paper or whiteboard, and let the person sort the cards along it. To avoid confusion with the trademarked product, call your home-made version something generic like a "communication mat" or "views mat".</p>
     <p>This tool is not PECS itself, and it's not AAC software. It's a way to quickly produce well-designed printed cards that can support whatever communication approach you're already using. If you're working with a speech and language therapist on a structured programme, use this tool to make the specific cards they recommend. If you're a parent building a starter vocabulary, use it to make the cards your child needs first.</p>
   </section>
 
@@ -451,6 +463,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
     <h2 style="font-size:1.6rem;color:#2D65A8;margin-bottom:14px;font-weight:800">How to use this tool</h2>
     <p style="margin-bottom:14px"><strong>Search for pictograms.</strong> Type a word — eat, toilet, happy, stop — and the tool searches ARASAAC's library and shows matching results. The quick categories down the side give you starter sets for common needs (daily needs, feelings, morning, school) so you don't have to think of every word from scratch.</p>
     <p style="margin-bottom:14px"><strong>Add cards to your set.</strong> Click any pictogram to add it to your card set. Build up the cards your child actually uses — there's no need to print 200 cards when 12 will do. A focused set the child knows is more useful than a large set they can't navigate.</p>
+    <p style="margin-bottom:14px"><strong>Or add your own photo.</strong> Use the <em>Add a photo card</em> button to bring in a real photo from your phone or camera — your child's actual cup, their own toilet, or a familiar face. For some children a real photo is far easier to understand than a symbol, and it sits in the same set alongside the pictogram cards. Photos stay on your device and are never uploaded.</p>
     <p style="margin-bottom:14px"><strong>Customise the appearance.</strong> Choose card size (small for a wallet or lanyard, medium for everyday use, large for classroom display), label position (above, below, or no label), and background colour. Different children find different combinations easier to read.</p>
     <p><strong>Print.</strong> When your set is ready, click Print. The output is designed to be cut out cleanly. Print on cardstock if you have it, then optionally laminate for durability. A single laminated set will last most children months or years.</p>
   </section>
@@ -877,6 +890,11 @@ function doPrint() {
     </div>`;
   }).join('');
 
+  const usesArasaac = state.cards.some(c => c.pictogramId);
+  const creditLine = usesArasaac
+    ? '<div class="credit">Pictograms: ARASAAC © Gobierno de Aragón · CC BY-NC-SA · Created by Sergio Palao · Generated by Helpset (Helpset.uk)</div>'
+    : '<div class="credit">Generated by Helpset (helpset.uk)</div>';
+
   const html = `<!DOCTYPE html><html><head><meta charset="UTF-8">
 <title>${escHtml(state.title)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
@@ -892,7 +910,7 @@ function doPrint() {
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <h1>${escHtml(state.title)}</h1>
 <div class="grid">${cardItems}</div>
-<div class="credit">Pictograms: ARASAAC © Gobierno de Aragón · CC BY-NC-SA · Created by Sergio Palao · Generated by Helpset (Helpset.uk)</div>
+${creditLine}
 </div>
 </body></html>`;
 
@@ -930,6 +948,50 @@ function escHtml(s) {
   return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
+// ══════════════════════════════════════════
+// OWN PHOTO CARDS
+// ══════════════════════════════════════════
+function photoFileToDataURL(file, maxDim, cb){
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!w || !h) { cb(null); return; }
+      if (w > h) { if (w > maxDim){ h = Math.round(h*maxDim/w); w = maxDim; } }
+      else { if (h > maxDim){ w = Math.round(w*maxDim/h); h = maxDim; } }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0,0,w,h);
+      ctx.drawImage(img,0,0,w,h);
+      try { cb(c.toDataURL('image/jpeg',0.85)); } catch(err){ cb(null); }
+    };
+    img.onerror = () => cb(null);
+    img.src = ev.target.result;
+  };
+  reader.onerror = () => cb(null);
+  reader.readAsDataURL(file);
+}
+
+function handlePhotoInput(input){
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (!file.type || file.type.indexOf('image/') !== 0) { showToast('⚠️ Please choose an image file'); input.value=''; return; }
+  showToast('⏳ Adding photo…');
+  photoFileToDataURL(file, 500, dataUrl => {
+    input.value = '';
+    if (!dataUrl) { showToast('⚠️ Sorry, that image could not be read'); return; }
+    const id = Date.now() + Math.random();
+    state.cards.push({ id, pictogramId: null, photo: true, imageUrl: dataUrl, label: '', customLabel: null });
+    renderBoard();
+    saveState();
+    updateCardCount();
+    showToast('✓ Photo card added — add a label');
+    openEditLabel(id);
+  });
+}
+
+document.getElementById('photoInput').addEventListener('change', function(){ handlePhotoInput(this); });
 init();
 </script>
 
