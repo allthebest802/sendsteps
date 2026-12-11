@@ -171,6 +171,11 @@ input,textarea{font-family:'Nunito',sans-serif}
 .illus-box::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,0.25) 10px,rgba(255,255,255,0.25) 11px)}
 .illus-emoji{font-size:3.8rem;line-height:1;position:relative;z-index:1;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.12))}
 .illus-label{font-size:0.6rem;font-weight:900;text-transform:uppercase;letter-spacing:0.8px;color:var(--sc-accent,var(--teal));background:#fff;padding:2px 8px;border-radius:100px;position:relative;z-index:1;opacity:0.75}
+.illus-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.illus-add{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:4px;background:#fff;color:var(--sc-accent,var(--teal));border:1.5px solid var(--sc-accent,var(--teal));border-radius:100px;padding:4px 11px;font-family:'Nunito',sans-serif;font-size:0.66rem;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.12)}
+.illus-add:hover{background:var(--sc-accent,var(--teal));color:#fff}
+.illus-photo-rm{position:absolute;top:6px;right:6px;z-index:4;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,0.55);color:#fff;font-size:0.72rem;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.illus-photo-rm:hover{background:rgba(0,0,0,0.8)}
 
 .text-col{}
 .page-num{font-size:0.65rem;font-weight:900;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);margin-bottom:7px}
@@ -194,6 +199,7 @@ input,textarea{font-family:'Nunito',sans-serif}
   .story-cover{page-break-after:always}
   .story-page{page-break-inside:avoid;margin-bottom:8mm;padding-bottom:8mm}
   .cover-emoji{animation:none!important}
+  .illus-add,.illus-photo-rm{display:none!important}
   .page-text{font-size:12pt;line-height:1.9}
   .cover-title{font-size:22pt}
 }
@@ -360,7 +366,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   <!-- STEP 3 -->
   <div class="panel" id="panel3">
     <div class="panel-title">Your social story</div>
-    <div class="panel-sub">Read through the story with your child. Tip: print it, cut into pages, and laminate them so you can use them again and again!</div>
+    <div class="panel-sub">Read through the story with your child. <strong>Tap any illustration to add your own photo</strong> — a real photo of the actual place or person works best. Tip: print it, cut into pages, and laminate them so you can use them again and again!</div>
     <div class="print-tip">&#128424; <span><strong>Printing tip:</strong> Enable "Print background colours" in your browser settings for the best result. Or save as PDF to share digitally.</span></div>
     <div class="preview-shell">
       <div class="preview-toolbar">
@@ -377,6 +383,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 </main>
 
 <div class="toast" id="toast"></div>
+<input type="file" id="storyPhotoInput" accept="image/*" class="sr-only">
 
 <script>
 // ═══════════════════════════════════════════════════
@@ -571,6 +578,8 @@ function C(str){ return str ? str.charAt(0).toUpperCase() + str.slice(1) : '' }
 // STATE
 // ═══════════════════════════════════════════════════
 let chosen = null;
+const storyPhotos = {};   // page index -> dataURL of user's own photo
+let pendingPhotoIdx = null;
 
 // ═══════════════════════════════════════════════════
 // STEP 1 — SCENARIO GRID
@@ -586,6 +595,7 @@ SCENARIOS.forEach(sc => {
     document.querySelectorAll('.sc-card').forEach(c => c.classList.remove('sel'));
     card.classList.add('sel');
     chosen = sc;
+    Object.keys(storyPhotos).forEach(k => delete storyPhotos[k]);
   });
   grid.appendChild(card);
 });
@@ -738,8 +748,15 @@ function buildStory() {
     div.className = 'story-page' + (i % 2 === 1 ? ' rev' : '');
 
     const illus = document.createElement('div');
-    illus.className = 'illus-box';
-    illus.innerHTML = '<div class="illus-emoji">' + pg.e + '</div><div class="illus-label">illustration</div>';
+    illus.className = 'illus-box' + (storyPhotos[i] ? ' has-photo' : '');
+    if (storyPhotos[i]) {
+      illus.innerHTML = '<img class="illus-photo" src="' + storyPhotos[i] + '" alt="">' +
+        '<button type="button" class="illus-photo-rm no-print" onclick="removeStoryPhoto(' + i + ')" aria-label="Remove photo">\u2715</button>';
+    } else {
+      illus.innerHTML = '<div class="illus-emoji">' + pg.e + '</div>' +
+        '<div class="illus-label">illustration</div>' +
+        '<button type="button" class="illus-add no-print" onclick="triggerStoryPhoto(' + i + ')">\u{1F4F7} Add photo</button>';
+    }
 
     const textCol = document.createElement('div');
     textCol.className = 'text-col';
@@ -787,6 +804,42 @@ function goTo(n) {
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
 function escRx(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') }
 
+// ── Your own photos on story pages ──
+function triggerStoryPhoto(i){ pendingPhotoIdx = i; const el=document.getElementById('storyPhotoInput'); if(el){ el.value=''; el.click(); } }
+function removeStoryPhoto(i){ delete storyPhotos[i]; buildStory(); }
+function photoFileToDataURL(file, maxDim, cb){
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const im = new Image();
+    im.onload = () => {
+      let w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+      if (!w || !h) { cb(null); return; }
+      if (w > h) { if (w > maxDim){ h = Math.round(h*maxDim/w); w = maxDim; } }
+      else { if (h > maxDim){ w = Math.round(w*maxDim/h); h = maxDim; } }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0,0,w,h); cx.drawImage(im,0,0,w,h);
+      try { cb(c.toDataURL('image/jpeg',0.85)); } catch(err){ cb(null); }
+    };
+    im.onerror = () => cb(null);
+    im.src = ev.target.result;
+  };
+  reader.onerror = () => cb(null);
+  reader.readAsDataURL(file);
+}
+function handleStoryPhoto(input){
+  const file = input.files && input.files[0];
+  if (!file || pendingPhotoIdx === null) return;
+  if (!file.type || file.type.indexOf('image/') !== 0) { input.value=''; toast('Please choose an image file'); return; }
+  photoFileToDataURL(file, 700, d => {
+    input.value='';
+    if(!d){ toast('Sorry, that image could not be read'); return; }
+    storyPhotos[pendingPhotoIdx] = d;
+    pendingPhotoIdx = null;
+    buildStory();
+  });
+}
+document.getElementById('storyPhotoInput').addEventListener('change', function(){ handleStoryPhoto(this); });
+
 let toastTimer;
 function toast(msg){
   const el = document.getElementById('toast');
@@ -807,7 +860,7 @@ function toast(msg){
   <p style="color:#5C4A2E;margin-bottom:1rem;">Social stories work best when introduced before a situation rather than during it. Common uses include preparing a child for a first dental appointment, explaining what happens at a birthday party, helping a child understand why they need to wait their turn, supporting a transition such as starting a new school, or explaining a change in routine like a supply teacher or a different bus. On the day itself, a <a href="/now-next-board/">now &amp; next board</a> can show the child each step as it happens. They can also address recurring challenges — like what to do when something feels unfair, or how to ask for help.</p>
 
   <h2 style="font-family:'Lora',serif;font-size:1.5rem;color:#2C1F0E;margin-bottom:0.7rem;font-weight:600;margin-top:1.8rem;">How to use the social story builder</h2>
-  <p style="color:#5C4A2E;margin-bottom:1rem;">Type the title and each sentence of the story in sequence. Carol Gray's original guidelines suggest a mix of descriptive sentences (what happens), perspective sentences (what others think or feel) and directive sentences (what the child can do). Keep language simple, positive and specific to your child. When the story is complete, print it out — ideally with pictures — and read it with your child several times before the situation occurs. Some children like to keep their story in a special folder they can return to when they feel anxious.</p>
+  <p style="color:#5C4A2E;margin-bottom:1rem;">Type the title and each sentence of the story in sequence. Carol Gray's original guidelines suggest a mix of descriptive sentences (what happens), perspective sentences (what others think or feel) and directive sentences (what the child can do). Keep language simple, positive and specific to your child. You can also add your own photos to each page — a real photo of the actual place, person or object is often far clearer for a child than a drawing. When the story is complete, print it out — ideally with pictures — and read it with your child several times before the situation occurs. Some children like to keep their story in a special folder they can return to when they feel anxious.</p>
   <p style="color:#5C4A2E;">Free, private, no account needed. Works on any device. <a href="https://helpset.uk/" style="color:#0C7A69;">See all free Helpset tools →</a></p>
 
 </section>
