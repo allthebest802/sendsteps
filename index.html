@@ -224,6 +224,8 @@ section{padding:76px 28px}
 .tp{border-color:rgba(124,58,237,.3)}.tp:hover{border-color:var(--purple)}.tp .tlink{background:var(--purple-l);color:#5B21B6}
 .tt{border-color:rgba(13,148,136,.3)}.tt:hover{border-color:var(--teal)}.tt .tlink{background:var(--teal-l);color:#0F766E}
 .tbadge{display:inline-flex;align-items:center;gap:4px;font-size:.66rem;font-weight:800;color:#157A4C;background:#E6F9F1;border-radius:100px;padding:3px 9px;align-self:flex-start}
+.plink{font-size:.84rem;font-weight:700;color:#157A4C;text-decoration:none;border-bottom:1px solid transparent}
+.plink:hover{border-bottom-color:#157A4C}
 .photonote{display:inline-block;font-size:.82rem;color:#157A4C;background:#E6F9F1;border:1px solid #BFE9D3;border-radius:10px;padding:9px 14px;margin-top:12px;max-width:56ch;line-height:1.5;text-align:left}
 .tcat{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding-top:6px}
 .tcatlbl{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap}
@@ -337,19 +339,24 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     <p class="photonote r">📷 Look for the <strong>Your own photos</strong> badge — those tools let you add a real photo of your child's actual car, classroom or a familiar face, instead of a symbol. Great for anyone who finds symbols too abstract. Photos stay on your device.</p>
     <div class="tgrid" style="margin-bottom:32px">
       <div class="tcard tg r"><span class="tico">📅</span><div class="ttit">Visual Routine Builder</div><p class="tdesc">Build interactive daily routines with drag-and-drop steps, emoji, timings and a First/Then mode.</p><span class="tbadge">📷 Your own photos</span><a href="/routine/" class="tlink">Open tool →</a></div>
-      <div class="tcard tb r"><span class="tico">🃏</span><div class="ttit">Visual Communication Cards</div><p class="tdesc">Search 20,000+ ARASAAC pictograms and build a printable communication card set in seconds.</p><a href="/comm-cards/" class="tlink">Open tool →</a></div>
+      <div class="tcard tb r"><span class="tico">🃏</span><div class="ttit">Visual Communication Cards</div><p class="tdesc">Search 20,000+ ARASAAC pictograms and build a printable communication card set in seconds.</p><span class="tbadge">📷 Your own photos</span><a href="/comm-cards/" class="tlink">Open tool →</a></div>
       <div class="tcard ta r"><span class="tico">🔀</span><div class="ttit">Now / Next Board</div><p class="tdesc">Build a clear Now/Next visual board using real pictograms. Print, laminate and Velcro-ready.</p><span class="tbadge">📷 Your own photos</span><a href="/now-next-board/" class="tlink">Open tool →</a></div>
-      <div class="tcard tp r"><span class="tico">👥</span><div class="ttit">Body Doubling Timer</div><p class="tdesc">Focus better by working alongside an animated companion. Set your task, pick your time, get it done.</p><a href="/body-doubling-timer/" class="tlink">Open tool →</a></div>
+      <div class="tcard tp r"><span class="tico">👥</span><div class="ttit">Body Doubling Timer</div><p class="tdesc">Focus better by working alongside an animated companion. Set your task, pick your time, get it done.</p><span class="tbadge">📷 Your own photos</span><a href="/body-doubling-timer/" class="tlink">Open tool →</a></div>
     </div>
     <div class="seye r" id="tools" style="margin-bottom:14px;scroll-margin-top:80px">All tools &amp; apps</div>
     <div class="tgrid">
       <div class="tcat r" id="printables" style="scroll-margin-top:80px"><span class="tcatlbl">🖨️ Free Printables (PDF)</span><span class="tcatline"></span></div>
-      <div class="tcard tp r"><span class="tico">😴</span><div class="ttit">DLA Sleep Diary</div><p class="tdesc">Printable sleep diary for a child's DLA claim — daily sheets, weekly overview and a filled-in example night.</p><a href="/dla-sleep-diary/" class="tlink">Get printable →</a></div>
-      <div class="tcard tr r"><span class="tico">📊</span><div class="ttit">Meltdown Tracker &amp; ABC Log</div><p class="tdesc">Paper incident record, ABC meltdown log and weekly pattern sheet — ideal for school and EHCP evidence.</p><a href="/tracker/#printable" class="tlink">Get printable →</a></div>
-      <div class="tcard ta r"><span class="tico">🔀</span><div class="ttit">Now &amp; Next Board Printable</div><p class="tdesc">Now &amp; Next and Now, Next &amp; Then boards, a bedtime example and 100+ cut-out activity cards.</p><a href="/now-and-next-board-printable/" class="tlink">Get printable →</a></div>
-      <div class="tcard tb r"><span class="tico">🃏</span><div class="ttit">Picture Communication Cards</div><p class="tdesc">100 ready-made PECS-style picture cards — requests, food, feelings, activities and routines.</p><a href="/picture-communication-cards/" class="tlink">Get printable →</a></div>
-      <div class="tcard tt r"><span class="tico">📏</span><div class="ttit">Printable Reading Rulers</div><p class="tdesc">Window reading rulers, line trackers and coloured overlay strips to cut out for books and worksheets.</p><a href="/reading-ruler/#printable" class="tlink">Get printable →</a></div>
-      <div class="tcard tg r"><span class="tico">📋</span><div class="ttit">Printable Routine Charts</div><p class="tdesc">22 ready-made visual routines — morning, bedtime, homework, sensory breaks and more — to open and print.</p><a href="/printable-routines/" class="tlink">Get printable →</a></div>
+      <div class="tcard r" style="grid-column:1/-1;display:block">
+        <p class="tdesc" style="margin:0 0 9px">Free PDF printables — download, print and cut out:</p>
+        <div style="display:flex;flex-wrap:wrap;gap:7px 16px">
+          <a href="/dla-sleep-diary/" class="plink">😴 DLA Sleep Diary</a>
+          <a href="/tracker/#printable" class="plink">📊 Meltdown Tracker</a>
+          <a href="/now-and-next-board-printable/" class="plink">🔀 Now &amp; Next Board</a>
+          <a href="/picture-communication-cards/" class="plink">🃏 Picture Communication Cards</a>
+          <a href="/reading-ruler/#printable" class="plink">📏 Reading Rulers</a>
+          <a href="/printable-routines/" class="plink">📋 Routine Charts</a>
+        </div>
+      </div>
 
       <div class="tcat r"><span class="tcatlbl">📱 Phone Apps — Work Offline</span><span class="tcatline"></span></div>
       <div class="tcard tt r"><span class="tico">🔜</span><div class="ttit">Now &amp; Next App</div><p class="tdesc">A Now/Next/Then board in your pocket — 80 picture cards, photo cards of real places, child lock. Works with no signal.</p><span class="tbadge">📷 Your own photos</span><a href="https://nownext.helpset.uk" class="tlink">Open app →</a></div>
@@ -363,15 +370,15 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       <div class="tcat r"><span class="tcatlbl">Routines &amp; Visual Supports</span><span class="tcatline"></span></div>
       <div class="tcard tg r"><span class="tico">📅</span><div class="ttit">Visual Routine Builder</div><p class="tdesc">Build interactive daily routines with drag-and-drop steps, emoji, timings and a First/Then mode.</p><span class="tbadge">📷 Your own photos</span><a href="/routine/" class="tlink">Open tool →</a></div>
       <div class="tcard ta r"><span class="tico">📋</span><div class="ttit">Ready-Made Routines</div><p class="tdesc">22 pre-built routines ready to open and print — morning, bedtime, homework, sensory break and more.</p><a href="/printable-routines/" class="tlink">Open tool →</a></div>
-      <div class="tcard tp r"><span class="tico">🗓️</span><div class="ttit">Visual Timetable</div><p class="tdesc">Build a weekly school timetable with lesson slots, breaks, TA support flags and room notes.</p><a href="/visual-timetable/" class="tlink">Open tool →</a></div>
+      <div class="tcard tp r"><span class="tico">🗓️</span><div class="ttit">Visual Timetable</div><p class="tdesc">Build a weekly school timetable with lesson slots, breaks, TA support flags and room notes.</p><span class="tbadge">📷 Your own photos</span><a href="/visual-timetable/" class="tlink">Open tool →</a></div>
       <div class="tcard tt r"><span class="tico">⏱️</span><div class="ttit">Visual Timer</div><p class="tdesc">A clear countdown with a shrinking circle and colour bar. Presets, custom times, sound alerts, full screen.</p><a href="/visual-timer/" class="tlink">Open tool →</a></div>
 
       <div class="tcat r"><span class="tcatlbl">Communication</span><span class="tcatline"></span></div>
-      <div class="tcard tb r"><span class="tico">🃏</span><div class="ttit">Visual Communication Cards</div><p class="tdesc">Search 20,000+ ARASAAC pictograms and build a printable communication card set in seconds.</p><a href="/comm-cards/" class="tlink">Open tool →</a></div>
+      <div class="tcard tb r"><span class="tico">🃏</span><div class="ttit">Visual Communication Cards</div><p class="tdesc">Search 20,000+ ARASAAC pictograms and build a printable communication card set in seconds.</p><span class="tbadge">📷 Your own photos</span><a href="/comm-cards/" class="tlink">Open tool →</a></div>
       <div class="tcard tg r"><span class="tico">🖨️</span><div class="ttit">Printable Communication Cards</div><p class="tdesc">A ready-made set of 100 picture communication cards (PECS-style) — download, print and cut out. No building needed.</p><a href="/picture-communication-cards/" class="tlink">Get printable →</a></div>
       <div class="tcard ta r"><span class="tico">🔀</span><div class="ttit">Now / Next Board</div><p class="tdesc">Build a clear Now/Next visual board using real pictograms. Print, laminate and Velcro-ready.</p><span class="tbadge">📷 Your own photos</span><a href="/now-next-board/" class="tlink">Open tool →</a></div>
       <div class="tcard tr r"><span class="tico">🖨️</span><div class="ttit">Printable Now &amp; Next Board</div><p class="tdesc">A print-at-home Now &amp; Next and Now/Next/Then board with a bedtime example and 100+ cut-out activity cards.</p><a href="/now-and-next-board-printable/" class="tlink">Get printable →</a></div>
-      <div class="tcard tg r"><span class="tico">📖</span><div class="ttit">Social Story Mini-Builder</div><p class="tdesc">Choose a scenario, add your child's name, and get a beautifully formatted social story to read and print.</p><a href="/socialstory/" class="tlink">Open tool →</a></div>
+      <div class="tcard tg r"><span class="tico">📖</span><div class="ttit">Social Story Mini-Builder</div><p class="tdesc">Choose a scenario, add your child's name, and get a beautifully formatted social story to read and print.</p><span class="tbadge">📷 Your own photos</span><a href="/socialstory/" class="tlink">Open tool →</a></div>
 
       <div class="tcat r"><span class="tcatlbl">Feelings &amp; Emotions</span><span class="tcatline"></span></div>
       <div class="tcard ta r"><span class="tico">💛</span><div class="ttit">Feelings &amp; Emotion Tools</div><p class="tdesc">Help children name and communicate how they feel using visual scales, emotion words and "what helps" prompts.</p><a href="/feelings/" class="tlink">Open tool →</a></div>
@@ -400,7 +407,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
       <div class="tcat r"><span class="tcatlbl">ADHD Support</span><span class="tcatline"></span></div>
       <div class="tcard tg r"><span class="tico">🧠</span><div class="ttit">Brain Dump Pad</div><p class="tdesc">Too many thoughts at once? Get everything out of your head, then sort into Do Now, Do Later or Let It Go.</p><a href="/brain-dump/" class="tlink">Open tool →</a></div>
-      <div class="tcard tb r"><span class="tico">👥</span><div class="ttit">Body Doubling Timer</div><p class="tdesc">Focus better by working alongside someone — even virtually. Set your task, pick your time, get it done.</p><a href="/body-doubling-timer/" class="tlink">Open tool →</a></div>
+      <div class="tcard tb r"><span class="tico">👥</span><div class="ttit">Body Doubling Timer</div><p class="tdesc">Focus better by working alongside someone — even virtually. Set your task, pick your time, get it done.</p><span class="tbadge">📷 Your own photos</span><a href="/body-doubling-timer/" class="tlink">Open tool →</a></div>
       <div class="tcard ta r"><span class="tico">⭐</span><div class="ttit">Token Board Builder</div><p class="tdesc">Earn tokens, reach the reward. Build a personalised token board with custom tokens, colours and rewards.</p><a href="/token-board/" class="tlink">Open tool →</a></div>
     </div>
   </div>
