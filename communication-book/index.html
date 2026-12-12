@@ -149,11 +149,21 @@ h1{font-family:var(--font-head);font-size:2.4rem;font-weight:900;line-height:1.1
 .bk-grid{display:grid;gap:12px}
 .bk-grid.g4{grid-template-columns:repeat(2,1fr)}
 .bk-grid.g6{grid-template-columns:repeat(3,1fr)}
-.bk-grid.g9{grid-template-columns:repeat(3,1fr)}
+.bk-grid.g9{grid-template-columns:repeat(4,1fr)}
 .bk-card{border:2.5px solid var(--green);border-radius:14px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;gap:7px;align-items:center;justify-content:flex-start;background:#fff;break-inside:avoid;min-height:0}
 .bk-sym{font-size:2.6rem;line-height:1}
 img.bk-sym{width:76px;height:76px;object-fit:cover;border-radius:10px}
 .bk-lbl{font-weight:800;font-size:.95rem;color:var(--ink);line-height:1.2;word-break:break-word}
+/* bigger cards when fewer across, smaller when more */
+.bk-grid.g4 .bk-sym{font-size:3.4rem}
+.bk-grid.g4 img.bk-sym{width:104px;height:104px}
+.bk-grid.g4 .bk-lbl{font-size:1.1rem}
+.bk-grid.g4 .bk-card{padding:16px 10px}
+.bk-grid.g9{gap:9px}
+.bk-grid.g9 .bk-sym{font-size:2rem}
+.bk-grid.g9 img.bk-sym{width:56px;height:56px}
+.bk-grid.g9 .bk-lbl{font-size:.8rem}
+.bk-grid.g9 .bk-card{padding:9px 5px;border-width:2px}
 .bk-empty{color:var(--muted);font-size:.9rem;font-style:italic;text-align:center;padding:30px 10px}
 
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;
@@ -260,11 +270,11 @@ details p{margin:.7rem 0 0;color:var(--muted)}
       <div class="fcard">
         <h2>🔲 Card size on the printed page</h2>
         <div class="gridpick" id="gridpick">
-          <button type="button" data-g="4">Big (4)</button>
-          <button type="button" data-g="6">Medium (6)</button>
-          <button type="button" data-g="9">Small (9)</button>
+          <button type="button" data-g="4">Big · 2 across</button>
+          <button type="button" data-g="6">Medium · 3 across</button>
+          <button type="button" data-g="9">Small · 4 across</button>
         </div>
-        <p style="font-size:.78rem;color:var(--muted);margin-top:8px">How many cards fit across a printed page. Bigger cards are easier for little hands.</p>
+        <p style="font-size:.78rem;color:var(--muted);margin-top:8px">How many cards sit across a printed page. Fewer across means bigger pictures — easier for little hands.</p>
       </div>
 
       <div class="fcard" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
