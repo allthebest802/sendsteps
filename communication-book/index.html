@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>Free Communication Book Maker (PECS-style, printable) | Helpset</title>
+<meta name="description" content="Make a free communication book online — categorised pages of picture cards a non-speaking child can point to. Use emojis or your own photos, then print the whole book. No login.">
+<meta name="keywords" content="communication book, communication book template, PECS book, picture communication book, AAC communication book, low tech AAC, printable communication book, autism communication book, non verbal communication aid">
+<meta property="og:title" content="Free Communication Book Maker (printable)">
+<meta property="og:description" content="Build a categorised picture communication book online — core words, food, feelings, people and more. Use your own photos, then print. Free and private.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://helpset.uk/communication-book/">
+<meta property="og:site_name" content="Helpset">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Communication Book Maker | Helpset">
+<meta name="twitter:description" content="Build and print a categorised picture communication book. Free, private, use your own photos.">
+<link rel="canonical" href="https://helpset.uk/communication-book/">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Communication Book Maker",
+  "description": "Free, private online tool to build a categorised picture communication book for non-speaking and minimally-speaking children and adults. Use emojis or your own photos, organise cards into pages, and print the whole book.",
+  "url": "https://helpset.uk/communication-book/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+  "audience": { "@type": "Audience", "audienceType": "Parents, carers, teachers and speech and language therapists supporting non-speaking and minimally-speaking people" },
+  "publisher": { "@type": "Organization", "name": "Helpset", "url": "https://helpset.uk" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is a communication book?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A communication book is a low-tech communication aid: a booklet of picture cards, organised into categories such as core words, food and drink, feelings, people and places. A non-speaking or minimally-speaking person points to the pictures (or hands them over) to make themselves understood. It is one of the most widely used forms of low-tech AAC (augmentative and alternative communication)." } },
+    { "@type": "Question", "name": "Is this communication book maker free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is completely free, with no login and no account. You build the pages, use emojis or add your own photos, and print the whole book. Everything stays on your own device and nothing is uploaded." } },
+    { "@type": "Question", "name": "Can I use my own photos?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each card can be an emoji or a real photo you upload — for example a photo of the child's own cup, their school, or a family member. Real photos are often easier to recognise than symbols. Photos stay on your device and are never uploaded." } },
+    { "@type": "Question", "name": "What is the difference between a communication book and communication cards?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Communication cards are individual cards, good for a single choice or situation. A communication book binds many cards together, organised into categories, so it works as the person's everyday way of communicating across lots of situations. A communication passport is different again: it is information about the person for others to read, rather than a tool the person uses to communicate." } }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,800;0,900;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FAF8F4;--ink:#181825;--ink2:#3A3A52;--muted:#5C5C78;
+  --border:#E4E0D8;--border2:#CEC9BE;--surface:#FFFFFF;
+  --green:#2ECC87;--green-d:#157A4C;--green-l:#E6F9F1;
+  --rose:#C1352F;--rose-l:#FCEBEA;
+  --radius:16px;
+  --shadow:0 2px 16px rgba(24,24,37,0.07);
+  --shadow-lg:0 10px 40px rgba(24,24,37,0.13);
+  --font-head:'Fraunces',Georgia,serif;
+  --font-body:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--cream);color:var(--ink);line-height:1.6;
+  background-image:radial-gradient(ellipse 900px 600px at 85% -10%,rgba(46,204,135,0.10),transparent 55%)}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:var(--font-body);border:none;background:none}
+input,textarea{font-family:var(--font-body)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:22px 22px 70px}
+.crumb{font-size:.8rem;color:var(--muted);font-weight:600;margin:4px 0 18px}
+.crumb a:hover{color:var(--green-d)}
+.hero{text-align:center;max-width:740px;margin:0 auto 10px}
+.hpill{display:inline-flex;align-items:center;gap:8px;background:var(--green-l);color:var(--green-d);
+  border:1.5px solid rgba(46,204,135,.28);padding:6px 14px;border-radius:100px;font-size:.77rem;font-weight:700;margin-bottom:16px}
+h1{font-family:var(--font-head);font-size:2.4rem;font-weight:900;line-height:1.12;letter-spacing:-.5px;margin-bottom:12px}
+@media(max-width:640px){h1{font-size:1.9rem}}
+.lede{font-size:1.1rem;color:var(--muted)}
+
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:28px}
+@media(max-width:860px){.builder{grid-template-columns:1fr}}
+.col-form{display:flex;flex-direction:column;gap:14px}
+.col-prev{position:sticky;top:16px}
+@media(max-width:860px){.col-prev{position:static}}
+
+.fcard{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:18px 18px;box-shadow:var(--shadow)}
+.fcard h2{font-family:var(--font-head);font-size:1.05rem;font-weight:800;color:var(--ink);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.field label{display:block;font-size:.78rem;font-weight:800;color:var(--ink2);margin-bottom:5px}
+.field .hint{font-weight:600;color:var(--muted);font-size:.74rem}
+.inp,.ta{width:100%;padding:10px 13px;border:1.5px solid var(--border2);border-radius:10px;font-size:.92rem;
+  color:var(--ink);background:var(--cream);outline:none;transition:border-color .15s}
+.inp:focus,.ta:focus{border-color:var(--green);background:#fff}
+.inp::placeholder{color:var(--muted)}
+
+/* PAGE BAR */
+.pagebar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pagechip{border:1.5px solid var(--border2);background:var(--cream);border-radius:100px;padding:6px 13px;font-size:.8rem;font-weight:700;color:var(--ink2);transition:all .15s;display:flex;align-items:center;gap:6px}
+.pagechip:hover{border-color:var(--green)}
+.pagechip.on{border-color:var(--green-d);background:var(--green-l);color:var(--green-d)}
+.pagechip .pgn{background:#fff;border:1px solid var(--border2);border-radius:100px;font-size:.66rem;padding:0 6px;font-weight:800;color:var(--muted)}
+.pagechip.on .pgn{border-color:#BFE9D3;color:var(--green-d)}
+.pagetools{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:100px;font-size:.82rem;font-weight:700;transition:all .15s;white-space:nowrap}
+.btn-green{background:var(--green-d);color:#fff}
+.btn-green:hover{background:#0f6a40}
+.btn-ghost{background:var(--cream);color:var(--ink2);border:1.5px solid var(--border2)}
+.btn-ghost:hover{border-color:var(--green);color:var(--green-d)}
+.btn-sm{padding:6px 11px;font-size:.76rem}
+.btn-rm{color:var(--rose);border:1.5px solid var(--border2);background:#fff}
+.btn-rm:hover{border-color:var(--rose);background:var(--rose-l)}
+
+/* CARD EDITOR */
+.cardrow{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)}
+.cardrow:last-child{border-bottom:none}
+.swatch{width:46px;height:46px;border-radius:10px;border:1.5px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:var(--cream);overflow:hidden;cursor:pointer;position:relative}
+.swatch img{width:100%;height:100%;object-fit:cover}
+.swatch .cam{position:absolute;bottom:-2px;right:-2px;background:var(--green-d);color:#fff;border-radius:100px;font-size:.6rem;padding:1px 4px;font-weight:800;border:1.5px solid #fff}
+.cardfields{flex:1;display:flex;gap:8px;min-width:0}
+.emoji-in{width:58px;text-align:center;font-size:1.1rem;padding:8px 4px;border:1.5px solid var(--border2);border-radius:9px;background:var(--cream)}
+.emoji-in:focus{border-color:var(--green);background:#fff;outline:none}
+.lbl-in{flex:1;min-width:0;padding:8px 11px;border:1.5px solid var(--border2);border-radius:9px;font-size:.88rem;background:var(--cream)}
+.lbl-in:focus{border-color:var(--green);background:#fff;outline:none}
+.cardbtns{display:flex;gap:3px;flex-shrink:0}
+.ibtn{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--border2);background:#fff;font-size:.9rem;color:var(--ink2);display:flex;align-items:center;justify-content:center;line-height:1}
+.ibtn:hover{border-color:var(--green);color:var(--green-d)}
+.ibtn.rm:hover{border-color:var(--rose);color:var(--rose);background:var(--rose-l)}
+
+/* GRID SIZE PICKER */
+.gridpick{display:flex;gap:6px}
+.gridpick button{border:1.5px solid var(--border2);background:var(--cream);border-radius:9px;padding:6px 12px;font-size:.78rem;font-weight:800;color:var(--ink2)}
+.gridpick button.on{border-color:var(--green-d);background:var(--green-l);color:var(--green-d)}
+
+/* PREVIEW */
+.prev-shell{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg);overflow:hidden}
+.prev-bar{background:var(--green-l);border-bottom:1px solid #CFEEDF;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.prev-bar-t{font-size:.82rem;font-weight:800;color:var(--green-d)}
+.passport{padding:22px 20px}
+
+/* BOOK PAGE (also print) */
+.bk-title{font-family:var(--font-head);font-size:1.5rem;font-weight:900;color:var(--ink);text-align:center;
+  border-bottom:3px solid var(--green);padding-bottom:10px;margin-bottom:16px}
+.bk-grid{display:grid;gap:12px}
+.bk-grid.g4{grid-template-columns:repeat(2,1fr)}
+.bk-grid.g6{grid-template-columns:repeat(3,1fr)}
+.bk-grid.g9{grid-template-columns:repeat(3,1fr)}
+.bk-card{border:2.5px solid var(--green);border-radius:14px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;gap:7px;align-items:center;justify-content:flex-start;background:#fff;break-inside:avoid;min-height:0}
+.bk-sym{font-size:2.6rem;line-height:1}
+img.bk-sym{width:76px;height:76px;object-fit:cover;border-radius:10px}
+.bk-lbl{font-weight:800;font-size:.95rem;color:var(--ink);line-height:1.2;word-break:break-word}
+.bk-empty{color:var(--muted);font-size:.9rem;font-style:italic;text-align:center;padding:30px 10px}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;
+  padding:9px 18px;border-radius:100px;font-size:.82rem;font-weight:700;opacity:0;transition:all .25s;pointer-events:none;z-index:999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;top:-100px;left:16px;z-index:10000;background:#181825;color:#FAF8F4;font-weight:700;padding:10px 18px;border-radius:8px}
+.skip-link:focus{top:16px}
+
+.seo{max-width:720px;margin:10px auto 0;padding:10px 2px}
+.seo h2{font-family:var(--font-head);font-size:1.45rem;font-weight:800;margin:1.8rem 0 .5rem;color:var(--ink)}
+.seo p{color:var(--ink2);margin-bottom:1rem}
+.seo .inlink{color:var(--green-d);font-weight:700;text-decoration:underline}
+details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.9rem 1.2rem;margin:.6rem 0;box-shadow:var(--shadow)}
+summary{font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';float:right;color:var(--green-d);font-weight:800;font-size:1.2rem;line-height:1}
+details[open] summary::after{content:'–'}
+details p{margin:.7rem 0 0;color:var(--muted)}
+.credit{font-size:.84rem;color:var(--muted);border-top:1px solid var(--border);margin-top:2.4rem;padding-top:1.1rem;line-height:1.7}
+.credit a{color:var(--green-d);font-weight:600}
+
+.hsx-nav,.hsx-foot{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-sizing:border-box}
+.hsx-nav{background:#fff;border-bottom:1px solid #E4E0D8;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hsx-brand{display:flex;align-items:center;gap:9px}
+.hsx-mark{width:32px;height:32px;background:#2ECC87;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.hsx-name{font-family:'Fraunces',Georgia,serif;font-size:1.18rem;font-weight:800;color:#181825}
+.hsx-nlinks{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.hsx-nlink{font-size:.82rem;font-weight:600;color:#3A3A52;padding:7px 12px;border-radius:8px}
+.hsx-nlink:hover{background:#E6F9F1;color:#157A4C}
+.hsx-foot{background:#fff;border-top:1px solid #E4E0D8;margin-top:40px}
+.hsx-fi{max-width:720px;margin:0 auto;padding:30px 22px}
+.hsx-ftop{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hsx-fbrand{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:1.15rem;color:#181825}
+.hsx-fbrand span{color:#2ECC87}
+.hsx-ftag{font-size:.85rem;color:#3A3A52;margin-top:6px;max-width:34ch;line-height:1.5}
+.hsx-flinks{display:flex;gap:14px;flex-wrap:wrap}
+.hsx-flinks a{font-size:.82rem;font-weight:700;color:#3A3A52}
+.hsx-flinks a:hover{color:#157A4C}
+.hsx-fcopy{font-size:.76rem;color:#5C5C78;margin-top:14px;border-top:1px solid #E4E0D8;padding-top:12px}
+@media(max-width:620px){.hsx-nlinks{display:none}}
+
+@media print{
+  body{background:#fff}
+  .hsx-nav,.hsx-foot,.hero,.crumb,.col-form,.prev-bar,.seo,.toast,.skip-link,.kofi{display:none!important}
+  .wrap{padding:0;max-width:100%}
+  .builder{display:block}
+  .col-prev{position:static}
+  .prev-shell{box-shadow:none;border:none}
+  .passport{padding:6mm 8mm}
+  .bk-card{break-inside:avoid}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#builder">Skip to the builder</a>
+<nav class="hsx-nav" aria-label="Primary">
+  <a href="/" class="hsx-brand"><span class="hsx-mark">🌿</span><span class="hsx-name">Helpset</span></a>
+  <div class="hsx-nlinks">
+    <a href="/#tools" class="hsx-nlink">Tools</a>
+    <a href="/apps/" class="hsx-nlink">Apps</a>
+    <a href="/blog/" class="hsx-nlink">Blog</a>
+    <a href="/contact/" class="hsx-nlink">Contact</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <p class="crumb"><a href="/">Home</a> › <a href="/#tools">Tools</a> › Communication Book</p>
+
+  <div class="hero">
+    <span class="hpill">✨ Free · no login · use your own photos</span>
+    <h1>Communication Book Maker</h1>
+    <p class="lede">Build a picture communication book — categorised pages of cards a child can point to. Use emojis or your own photos, then print the whole book. Everything stays on your device.</p>
+  </div>
+
+  <div class="builder" id="builder">
+
+    <!-- FORM COLUMN -->
+    <div class="col-form">
+
+      <div class="fcard">
+        <h2>📚 Pages</h2>
+        <div class="pagebar" id="pagebar"></div>
+        <div class="pagetools">
+          <button type="button" class="btn btn-ghost btn-sm" id="addPageBtn">＋ Add page</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="pageUpBtn">◀ Move left</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="pageDnBtn">Move right ▶</button>
+          <button type="button" class="btn btn-rm btn-sm" id="delPageBtn">🗑️ Delete page</button>
+        </div>
+      </div>
+
+      <div class="fcard">
+        <div class="field" style="margin-bottom:14px">
+          <label for="pageTitle">Page title</label>
+          <input type="text" id="pageTitle" class="inp" maxlength="40" placeholder="e.g. Food &amp; drink">
+        </div>
+        <h2 style="margin-bottom:4px">🃏 Cards on this page</h2>
+        <p style="font-size:.8rem;color:var(--muted);margin:0 0 10px">Type or paste an emoji, or tap the square to add a photo. Then label the card.</p>
+        <div id="cardlist"></div>
+        <button type="button" class="btn btn-green btn-sm" id="addCardBtn" style="margin-top:12px">＋ Add card</button>
+      </div>
+
+      <div class="fcard">
+        <h2>🔲 Card size on the printed page</h2>
+        <div class="gridpick" id="gridpick">
+          <button type="button" data-g="4">Big (4)</button>
+          <button type="button" data-g="6">Medium (6)</button>
+          <button type="button" data-g="9">Small (9)</button>
+        </div>
+        <p style="font-size:.78rem;color:var(--muted);margin-top:8px">How many cards fit across a printed page. Bigger cards are easier for little hands.</p>
+      </div>
+
+      <div class="fcard" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="btn btn-green" id="printAllBtn">🖨️ Print whole book</button>
+        <button type="button" class="btn btn-ghost" id="printPageBtn">🖨️ Print this page</button>
+        <span style="font-size:.78rem;color:var(--muted);flex:1;min-width:160px">Saves on this device as you go. Each page prints as its own sheet.</span>
+      </div>
+
+    </div>
+
+    <!-- PREVIEW COLUMN -->
+    <div class="col-prev">
+      <div class="prev-shell">
+        <div class="prev-bar">
+          <span class="prev-bar-t">👁️ Live preview · this page</span>
+          <button type="button" class="btn btn-ghost" style="padding:6px 13px;font-size:.78rem" id="printPageBtn2">🖨️ Print page</button>
+        </div>
+        <div class="passport" id="book"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SEO -->
+  <section class="seo">
+    <h2>What is a communication book?</h2>
+    <p>A communication book is a low-tech communication aid — a booklet of picture cards, organised into categories such as core words, food and drink, feelings, people and places. A non-speaking or minimally-speaking person points to the pictures, or hands them over, to make themselves understood. It is one of the most widely used forms of <strong>low-tech AAC</strong> (augmentative and alternative communication), and it works alongside, not instead of, any speech, signing or communication device the person uses.</p>
+
+    <h2>How this maker works</h2>
+    <p>Start with the ready-made pages — core words, food and drink, feelings, activities, people, places, "my body", and needs — and change them however you like. On each page you can add, remove or reorder cards, and every card can be an <strong>emoji or a real photo you upload</strong>. Real photos are often far easier to recognise than generic symbols: a picture of the child's own cup, their actual school, or a real family member means much more to them. You can rename pages, add new ones, and reorder the whole book.</p>
+    <p>When you're ready, print the whole book — each page comes out as its own sheet, ready to laminate, hole-punch and ring-bind, or velcro. Choose big cards (4 to a page), medium (6) or small (9) depending on how much the person needs per page and how big the pictures should be.</p>
+
+    <h2>Book, cards or passport — which do I need?</h2>
+    <p>They do different jobs, and many families use more than one. The <a href="/comm-cards/" class="inlink">communication card maker</a> makes individual cards for a single choice or situation. This <strong>communication book</strong> binds many cards together into categorised pages, so it becomes someone's everyday way of communicating across lots of situations. A <a href="/communication-passport/" class="inlink">communication passport</a> is different again — it is information <em>about</em> the person ("how I communicate, what helps me") for a teacher, nurse or support worker to read. <a href="https://helpset.uk/" class="inlink">See all free Helpset tools →</a></p>
+
+    <h2>Frequently asked questions</h2>
+    <details open><summary>Is this free?</summary><p>Yes — completely free, no login, no account. You build the book, use emojis or your own photos, and print it. Everything stays on your own device; nothing is uploaded.</p></details>
+    <details><summary>Can I use my own photos?</summary><p>Yes. Each card can be an emoji or a real photo you upload — the child's own cup, their school, a family member. Real photos are often easier to recognise. Photos are stored only on your device and are never uploaded.</p></details>
+    <details><summary>How do I make it into a book?</summary><p>Print the whole book — each page prints as its own sheet. Laminate the pages for durability, then hole-punch and put them on a ring, or add velcro so single cards can be lifted off and exchanged.</p></details>
+    <details><summary>Is this the same as PECS?</summary><p>It's similar in spirit — picture-based, low-tech communication — but PECS is a specific, trademarked teaching programme. This is simply a free way to make your own picture book. If you're starting out, a speech and language therapist can help you choose the right approach and vocabulary for the person.</p></details>
+
+    <p class="credit">Helpset is a free resource made from lived experience, not a substitute for advice from a speech and language therapist. A SALT can help you choose the right vocabulary and the best communication approach for the individual. "PECS" is a trademark of its owners; Helpset is not affiliated with it.</p>
+  </section>
+</main>
+
+<a href="https://ko-fi.com/helpsetuk" target="_blank" rel="noopener" class="kofi" style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;align-items:center;gap:8px;background:#FF5E5B;color:#fff;font-family:system-ui,sans-serif;font-size:0.82rem;font-weight:700;padding:11px 18px;border-radius:100px;text-decoration:none;box-shadow:0 4px 20px rgba(0,0,0,0.3)">☕ Support Helpset</a>
+
+<footer class="hsx-foot">
+  <div class="hsx-fi">
+    <div class="hsx-ftop">
+      <div>
+        <div class="hsx-fbrand">Help<span>set</span></div>
+        <p class="hsx-ftag">Free visual tools for SEND children and families. Built from lived experience.</p>
+      </div>
+      <div class="hsx-flinks">
+        <a href="/#tools">Tools</a><a href="/apps/">Apps</a><a href="/blog/">Blog</a>
+        <a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+      </div>
+    </div>
+    <p class="hsx-fcopy">© Helpset · Built for SEND families · Everything runs on your device · No accounts required</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Starter book ──
+function starterPages(){
+  return [
+    { title:'Core words', cards:[
+      {e:'🙋',p:null,l:'want'},{e:'➕',p:null,l:'more'},{e:'✋',p:null,l:'stop'},
+      {e:'🆘',p:null,l:'help'},{e:'👉',p:null,l:'go'},{e:'🏁',p:null,l:'finished'} ]},
+    { title:'Food & drink', cards:[
+      {e:'💧',p:null,l:'water'},{e:'🥛',p:null,l:'milk'},{e:'🍎',p:null,l:'snack'},
+      {e:'🍞',p:null,l:'toast'},{e:'🍽️',p:null,l:'dinner'},{e:'➕',p:null,l:'more'} ]},
+    { title:'Feelings', cards:[
+      {e:'😀',p:null,l:'happy'},{e:'😢',p:null,l:'sad'},{e:'😠',p:null,l:'angry'},
+      {e:'😨',p:null,l:'scared'},{e:'😴',p:null,l:'tired'},{e:'🤒',p:null,l:'poorly'} ]},
+    { title:'Activities', cards:[
+      {e:'🧸',p:null,l:'play'},{e:'🌳',p:null,l:'outside'},{e:'📱',p:null,l:'tablet'},
+      {e:'🖍️',p:null,l:'draw'},{e:'🎵',p:null,l:'music'},{e:'📖',p:null,l:'book'} ]},
+    { title:'People', cards:[
+      {e:'👩',p:null,l:'mum'},{e:'👨',p:null,l:'dad'},{e:'🙂',p:null,l:'me'},
+      {e:'🧑‍🏫',p:null,l:'teacher'},{e:'👫',p:null,l:'friend'},{e:'🧑‍⚕️',p:null,l:'nurse'} ]},
+    { title:'Places', cards:[
+      {e:'🏠',p:null,l:'home'},{e:'🏫',p:null,l:'school'},{e:'🛒',p:null,l:'shop'},
+      {e:'🛝',p:null,l:'park'},{e:'🚗',p:null,l:'car'},{e:'🚽',p:null,l:'toilet'} ]},
+    { title:'My body', cards:[
+      {e:'🤕',p:null,l:'head'},{e:'🤲',p:null,l:'tummy'},{e:'😣',p:null,l:'hurt'},
+      {e:'🥵',p:null,l:'hot'},{e:'🥶',p:null,l:'cold'},{e:'🩹',p:null,l:'plaster'} ]},
+    { title:'Needs', cards:[
+      {e:'🚽',p:null,l:'toilet'},{e:'🥤',p:null,l:'drink'},{e:'🍽️',p:null,l:'hungry'},
+      {e:'😴',p:null,l:'tired'},{e:'⏸️',p:null,l:'break'},{e:'🆘',p:null,l:'help'} ]},
+  ];
+}
+
+const STORE = 'helpset_commbook_v1';
+let state = { active:0, grid:6, pages: starterPages() };
+
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function escAttr(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function clampActive(){ if(state.active<0) state.active=0; if(state.active>state.pages.length-1) state.active=state.pages.length-1; }
+
+// ── Page bar ──
+function renderPagebar(){
+  const bar = document.getElementById('pagebar');
+  bar.innerHTML = state.pages.map((pg,i) =>
+    `<button type="button" class="pagechip ${i===state.active?'on':''}" data-i="${i}">
+       <span class="pgn">${i+1}</span>${esc(pg.title||'Untitled')}</button>`).join('');
+  bar.querySelectorAll('.pagechip').forEach(b => b.addEventListener('click', () => { state.active=+b.dataset.i; refreshAll(); save(); }));
+}
+
+// ── Card editor ──
+function renderCards(){
+  clampActive();
+  const page = state.pages[state.active];
+  document.getElementById('pageTitle').value = page ? (page.title||'') : '';
+  const list = document.getElementById('cardlist');
+  if(!page){ list.innerHTML=''; return; }
+  list.innerHTML = page.cards.map((c,i) => `
+    <div class="cardrow" data-i="${i}">
+      <label class="swatch" title="Add a photo">
+        ${c.p ? '<img src="'+c.p+'" alt="">' : (c.e ? esc(c.e) : '🖼️')}
+        <span class="cam">📷</span>
+        <input type="file" accept="image/*" class="sr-only cardphoto">
+      </label>
+      <div class="cardfields">
+        <input type="text" class="emoji-in" maxlength="8" value="${escAttr(c.e)}" placeholder="🙂" aria-label="Emoji">
+        <input type="text" class="lbl-in" maxlength="28" value="${escAttr(c.l)}" placeholder="label" aria-label="Card label">
+      </div>
+      <div class="cardbtns">
+        <button type="button" class="ibtn up" title="Move up" aria-label="Move up">↑</button>
+        <button type="button" class="ibtn dn" title="Move down" aria-label="Move down">↓</button>
+        <button type="button" class="ibtn rm" title="Remove card" aria-label="Remove card">✕</button>
+      </div>
+    </div>`).join('');
+  list.querySelectorAll('.cardrow').forEach(row => {
+    const i=+row.dataset.i, page=state.pages[state.active];
+    row.querySelector('.emoji-in').addEventListener('input', e => { page.cards[i].e=e.target.value; if(e.target.value) page.cards[i].p=null; renderCards(); renderBook(); save(); });
+    row.querySelector('.lbl-in').addEventListener('input', e => { page.cards[i].l=e.target.value; renderBook(); save(); });
+    row.querySelector('.cardphoto').addEventListener('change', function(){ setCardPhoto(this, i); });
+    row.querySelector('.up').addEventListener('click', () => moveCard(i,-1));
+    row.querySelector('.dn').addEventListener('click', () => moveCard(i,1));
+    row.querySelector('.rm').addEventListener('click', () => { page.cards.splice(i,1); renderCards(); renderBook(); save(); });
+  });
+}
+function moveCard(i,d){ const a=state.pages[state.active].cards, j=i+d; if(j<0||j>=a.length) return; [a[i],a[j]]=[a[j],a[i]]; renderCards(); renderBook(); save(); }
+
+document.getElementById('pageTitle').addEventListener('input', e => { if(state.pages[state.active]){ state.pages[state.active].title=e.target.value; renderPagebar(); renderBook(); save(); } });
+document.getElementById('addCardBtn').addEventListener('click', () => { state.pages[state.active].cards.push({e:'',p:null,l:''}); renderCards(); renderBook(); save(); });
+
+// ── Page tools ──
+document.getElementById('addPageBtn').addEventListener('click', () => {
+  state.pages.push({ title:'New page', cards:[{e:'',p:null,l:''}] });
+  state.active = state.pages.length-1; refreshAll(); save(); toast('✓ Page added');
+});
+document.getElementById('delPageBtn').addEventListener('click', () => {
+  if(state.pages.length<=1){ toast('Keep at least one page'); return; }
+  if(!confirm('Delete the "'+(state.pages[state.active].title||'Untitled')+'" page? This cannot be undone.')) return;
+  state.pages.splice(state.active,1); clampActive(); refreshAll(); save(); toast('Page deleted');
+});
+document.getElementById('pageUpBtn').addEventListener('click', () => movePage(-1));
+document.getElementById('pageDnBtn').addEventListener('click', () => movePage(1));
+function movePage(d){ const i=state.active, j=i+d; if(j<0||j>=state.pages.length) return; [state.pages[i],state.pages[j]]=[state.pages[j],state.pages[i]]; state.active=j; refreshAll(); save(); }
+
+// ── Grid size ──
+function renderGridpick(){ document.querySelectorAll('#gridpick button').forEach(b => b.classList.toggle('on', +b.dataset.g===state.grid)); }
+document.querySelectorAll('#gridpick button').forEach(b => b.addEventListener('click', () => { state.grid=+b.dataset.g; renderGridpick(); renderBook(); save(); }));
+
+// ── Photo ──
+function setCardPhoto(input, i){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  if(!file.type || file.type.indexOf('image/')!==0){ toast('Please choose an image file'); input.value=''; return; }
+  photoToDataURL(file, 400, d => {
+    input.value='';
+    if(!d){ toast('Sorry, that image could not be read'); return; }
+    const c=state.pages[state.active].cards[i]; c.p=d; renderCards(); renderBook(); save(); toast('✓ Photo added');
+  });
+}
+function photoToDataURL(file, maxDim, cb){
+  const reader=new FileReader();
+  reader.onload=ev=>{ const im=new Image();
+    im.onload=()=>{ let w=im.naturalWidth||im.width,h=im.naturalHeight||im.height; if(!w||!h){cb(null);return;}
+      if(w>h){ if(w>maxDim){h=Math.round(h*maxDim/w);w=maxDim;} } else { if(h>maxDim){w=Math.round(w*maxDim/h);h=maxDim;} }
+      const c=document.createElement('canvas'); c.width=w;c.height=h; const cx=c.getContext('2d');
+      cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(im,0,0,w,h);
+      try{cb(c.toDataURL('image/jpeg',0.85));}catch(e){cb(null);} };
+    im.onerror=()=>cb(null); im.src=ev.target.result; };
+  reader.onerror=()=>cb(null); reader.readAsDataURL(file);
+}
+
+// ── Build a page's grid HTML ──
+function pageGridHTML(page){
+  const cards = page.cards.filter(c => c.p || (c.e&&c.e.trim()) || (c.l&&c.l.trim()));
+  if(!cards.length) return '<div class="bk-empty">No cards on this page yet — add some on the left.</div>';
+  return '<div class="bk-grid g'+state.grid+'">'+cards.map(c => {
+    const sym = c.p ? '<img class="bk-sym" src="'+c.p+'" alt="'+esc(c.l)+'">' : '<div class="bk-sym">'+(esc(c.e)||'🖼️')+'</div>';
+    return '<div class="bk-card">'+sym+'<div class="bk-lbl">'+esc(c.l||'')+'</div></div>';
+  }).join('')+'</div>';
+}
+function renderBook(){
+  const page = state.pages[state.active];
+  if(!page){ document.getElementById('book').innerHTML=''; return; }
+  document.getElementById('book').innerHTML = '<div class="bk-title">'+esc(page.title||'Untitled')+'</div>'+pageGridHTML(page);
+}
+
+// ── Print ──
+function printDoc(pages){
+  const css = document.querySelector('style').textContent;
+  const sheets = pages.map((pg,i) =>
+    '<div class="passport sheet'+(i?' brk':'')+'"><div class="bk-title">'+esc(pg.title||'Untitled')+'</div>'+pageGridHTML(pg)+'</div>').join('');
+  const html = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Communication Book</title>'+
+    '<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">'+
+    '<style>'+css+' body{background:#fff}.passport{padding:10mm 10mm;max-width:190mm;margin:0 auto}.sheet.brk{break-before:page;page-break-before:always}</style></head>'+
+    '<body>'+sheets+'<script>window.onload=function(){setTimeout(function(){window.print()},500)}<\/script></body></html>';
+  const w=window.open('','_blank','width=820,height=1000');
+  if(!w){ toast('Please allow pop-ups to print'); return; }
+  w.document.write(html); w.document.close();
+}
+function hasCards(pg){ return pg.cards.some(c => c.p || (c.e&&c.e.trim()) || (c.l&&c.l.trim())); }
+document.getElementById('printAllBtn').addEventListener('click', () => {
+  const pages = state.pages.filter(hasCards);
+  if(!pages.length){ toast('Add some cards first'); return; }
+  printDoc(pages);
+});
+function printPage(){ const pg=state.pages[state.active]; if(!pg||!hasCards(pg)){ toast('Add some cards first'); return; } printDoc([pg]); }
+document.getElementById('printPageBtn').addEventListener('click', printPage);
+document.getElementById('printPageBtn2').addEventListener('click', printPage);
+
+// ── Persist ──
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify({active:state.active,grid:state.grid,pages:state.pages})); }catch(e){} }
+function load(){
+  try{
+    const raw=localStorage.getItem(STORE); if(!raw) return;
+    const d=JSON.parse(raw);
+    if(Array.isArray(d.pages) && d.pages.length){
+      state.pages = d.pages.map(pg => ({ title:pg.title||'', cards:(Array.isArray(pg.cards)?pg.cards:[]).map(c=>({e:c.e||'',p:c.p||null,l:c.l||''})) }));
+    }
+    if(d.grid===4||d.grid===6||d.grid===9) state.grid=d.grid;
+    if(typeof d.active==='number') state.active=d.active;
+    clampActive();
+  }catch(e){}
+}
+
+// ── Toast ──
+let tTimer;
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tTimer); tTimer=setTimeout(()=>t.classList.remove('show'),2000); }
+
+// ── Init ──
+function refreshAll(){ renderPagebar(); renderCards(); renderGridpick(); renderBook(); }
+load(); refreshAll();
+</script>
+</body>
+</html>
