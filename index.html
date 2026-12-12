@@ -134,6 +134,7 @@ h1 .hi{color:var(--green);font-style:italic}
 @media(max-width:860px){.hdesc{margin:0 auto 14px}}
 .hbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .hstory{font-size:.95rem;color:var(--ink2);line-height:1.7;max-width:56ch;margin:0 auto}
+@media(min-width:861px){.hero{max-width:1000px}.hstory{max-width:none;font-size:1.02rem}}
 .bmain{background:var(--green);color:white;padding:13px 26px;border-radius:100px;
   font-size:.95rem;font-weight:700;display:inline-flex;align-items:center;gap:7px;transition:all .18s}
 .bmain:hover{background:var(--green-d);transform:translateY(-2px);box-shadow:0 7px 22px rgba(46,204,135,.4)}
@@ -178,6 +179,7 @@ section{padding:76px 28px}
 .stit{font-family:var(--font-head);font-size:clamp(1.7rem,3.2vw,2.5rem);font-weight:800;
   line-height:1.14;color:var(--ink);margin-bottom:12px;letter-spacing:-.3px}
 .ssub{font-size:.97rem;color:var(--ink2);line-height:1.65;max-width:54ch}
+@media(min-width:861px){.tools .ssub{max-width:80ch}}
 /* WHY */
 .why{background:var(--ink)}
 .why .seye{color:#5DEDB0}.why .stit{color:white}.why .ssub{color:rgba(255,255,255,.6)}
@@ -226,7 +228,7 @@ section{padding:76px 28px}
 .tbadge{display:inline-flex;align-items:center;gap:4px;font-size:.66rem;font-weight:800;color:#157A4C;background:#E6F9F1;border-radius:100px;padding:3px 9px;align-self:flex-start}
 .plink{font-size:.84rem;font-weight:700;color:#157A4C;text-decoration:none;border-bottom:1px solid transparent}
 .plink:hover{border-bottom-color:#157A4C}
-.photonote{display:inline-block;font-size:.82rem;color:#157A4C;background:#E6F9F1;border:1px solid #BFE9D3;border-radius:10px;padding:9px 14px;margin-top:12px;max-width:56ch;line-height:1.5;text-align:left}
+.photonote{display:block;font-size:.82rem;color:#157A4C;background:#E6F9F1;border:1px solid #BFE9D3;border-radius:10px;padding:9px 14px;margin:12px auto 0;max-width:56ch;line-height:1.5;text-align:center}
 .tcat{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding-top:6px}
 .tcatlbl{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap}
 .tcatline{flex:1;height:1px;background:var(--border)}
@@ -333,7 +335,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
 <section class="tools" id="main-content" tabindex="-1">
   <div class="si">
-    <div class="seye r">All tools</div>
     <h2 class="stit">25 tools and 6 phone apps — all free, no App Store needed</h2>
     <p class="ssub r">The apps aren't in the App Store or Google Play — they're free web apps that add straight to your phone's home screen from the browser. Not sure where to start? Here are 4 good ones.</p>
     <p class="photonote r">📷 Look for the <strong>Your own photos</strong> badge — those tools let you add a real photo of your child's actual car, classroom or a familiar face, instead of a symbol. Great for anyone who finds symbols too abstract. Photos stay on your device.</p>
